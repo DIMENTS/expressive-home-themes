@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "t-zandolijf0000001",
+  "name": "Zand en Olijf",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#626b3b",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "round",
+    "strength": "soft"
+  },
+  "app": "1.8.1",
+  "values": {
+    "light": {
+      "page-bg": "#f4efe6",
+      "page-fg": "#26251f",
+      "section-bg": "#fbf8f3",
+      "section-fg": "#26251f",
+      "tile-bg": "#ece5d8",
+      "tile-fg": "#26251f",
+      "tile-state-fg": "#3b372c",
+      "tile-on-bg": "#dfe6c9",
+      "tile-on-fg": "#2b3314",
+      "tile-icon-on-bg": "#54612b",
+      "tile-icon-on-fg": "#f8faef",
+      "tile-on-slider-fill": "#54612b",
+      "tile-on-slider-track": "#c4cca9",
+      "section-hero-bg": "#e5e8d6",
+      "section-hero-fg": "#2b3314",
+      "hero-wave-fg": "#54612b",
+      "hero-chart-line": "#54612b",
+      "hero-stat-bg": "#d7dcc4"
+    },
+    "dark": {
+      "page-bg": "#171612",
+      "page-fg": "#efeade",
+      "section-bg": "#201f19",
+      "section-fg": "#efeade",
+      "tile-bg": "#292720",
+      "tile-fg": "#efeade",
+      "tile-state-fg": "#d4cebe",
+      "tile-on-bg": "#363e22",
+      "tile-on-fg": "#e2ebc7",
+      "tile-icon-on-bg": "#b8c982",
+      "tile-icon-on-fg": "#1f260c",
+      "tile-on-slider-fill": "#b8c982",
+      "tile-on-slider-track": "#4c5634",
+      "section-hero-bg": "#282e1c",
+      "section-hero-fg": "#e2ebc7",
+      "hero-wave-fg": "#b8c982",
+      "hero-chart-line": "#b8c982",
+      "hero-stat-bg": "#323a23"
+    }
+  }
+}

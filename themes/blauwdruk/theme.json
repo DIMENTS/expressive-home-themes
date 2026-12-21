@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "id": "t-blauwdruk0000001",
+  "name": "Blauwdruk",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#1d4ed8",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "square",
+    "surfaces": "outlined",
+    "letter": "system"
+  },
+  "app": "1.8.1",
+  "values": {
+    "both": {
+      "page-bg": "#103263",
+      "page-fg": "#eaf2ff",
+      "section-bg": "#13396f",
+      "section-fg": "#eaf2ff",
+      "section-outline": "#6aa1eb",
+      "section-outline-width": "1px",
+      "tile-bg": "#103263",
+      "tile-fg": "#f3f7ff",
+      "tile-state-fg": "#c9defb",
+      "tile-outline": "#5b93de",
+      "tile-outline-width": "1px",
+      "tile-on-bg": "#eaf2ff",
+      "tile-on-fg": "#103263",
+      "tile-icon-bg": "#18427d",
+      "tile-icon-fg": "#eaf2ff",
+      "tile-icon-on-bg": "#103263",
+      "tile-icon-on-fg": "#eaf2ff",
+      "tile-on-slider-fill": "#1d5bd6",
+      "tile-on-slider-track": "#bfd5f7",
+      "header-eyebrow-fg": "#c9defb",
+      "rail-item-fg": "#d2e3fc",
+      "section-count-fg": "#c9defb",
+      "section-hero-bg": "#15407b",
+      "section-hero-fg": "#ffffff",
+      "hero-wave-fg": "#9ec5ff",
+      "hero-chart-line": "#9ec5ff",
+      "hero-stat-bg": "#0c274e"
+    },
+    "dark": {
+      "page-bg": "#0a1f3f",
+      "section-bg": "#0e2850",
+      "tile-bg": "#0a1f3f",
+      "section-hero-bg": "#102e5c",
+      "hero-stat-bg": "#07162e"
+    }
+  },
+  "css": {
+    "version": 1,
+    "text": "/* Blueprint: technical drawing grid and crisp rules */\n::part(page) { font-family: ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace; }\n::part(section) { border-radius: 2px; }\n::part(section-title) { letter-spacing: 0.8px; text-transform: uppercase; }\n::part(tile) { border-radius: 2px; }\n::part(hero-stat) { border-radius: 2px; border: 1px solid #4f86d1; }\n/* grid paper lines work once Everything is allowed */\n::part(page) { background-image: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0iTTI0IDBIMHYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+\"); }"
+  }
+}

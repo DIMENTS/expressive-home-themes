@@ -9,7 +9,7 @@
   "knobs": {
     "strength": "vivid"
   },
-  "app": "1.3.0",
+  "app": "1.8.1",
   "values": {
     "dark": {
       "page-bg": "#000000",

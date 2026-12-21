@@ -1,0 +1,65 @@
+{
+  "format": 2,
+  "id": "t-studio0000000001",
+  "name": "Studio",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#d9581a",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "slight",
+    "strength": "grey",
+    "weight": 700
+  },
+  "app": "1.8.1",
+  "values": {
+    "light": {
+      "page-bg": "#e8e5df",
+      "page-fg": "#1a1917",
+      "section-bg": "#f5f3ef",
+      "section-fg": "#1a1917",
+      "section-outline": "#d1ccc3",
+      "section-outline-width": "1px",
+      "tile-bg": "#ebe8e2",
+      "tile-fg": "#1a1917",
+      "tile-state-fg": "#383631",
+      "tile-on-bg": "#1a1917",
+      "tile-on-fg": "#f8f6f2",
+      "tile-icon-on-bg": "#d9581a",
+      "tile-icon-on-fg": "#1a120d",
+      "tile-on-slider-fill": "#e86b2c",
+      "tile-on-slider-track": "#423f3a",
+      "section-hero-bg": "#1a1917",
+      "section-hero-fg": "#f5f3ef",
+      "hero-wave-fg": "#ff8c4c",
+      "hero-chart-line": "#ff8c4c",
+      "hero-stat-bg": "#2a2825"
+    },
+    "dark": {
+      "page-bg": "#141312",
+      "page-fg": "#ece9e3",
+      "section-bg": "#1e1d1b",
+      "section-fg": "#ece9e3",
+      "section-outline": "#33312d",
+      "section-outline-width": "1px",
+      "tile-bg": "#262522",
+      "tile-fg": "#ece9e3",
+      "tile-state-fg": "#cfcac0",
+      "tile-on-bg": "#ece9e3",
+      "tile-on-fg": "#141312",
+      "tile-icon-on-bg": "#d9581a",
+      "tile-icon-on-fg": "#ffffff",
+      "tile-on-slider-fill": "#c94e14",
+      "tile-on-slider-track": "#cbc6bc",
+      "section-hero-bg": "#262522",
+      "section-hero-fg": "#ece9e3",
+      "hero-wave-fg": "#ff8c4c",
+      "hero-chart-line": "#ff8c4c",
+      "hero-stat-bg": "#32302c"
+    }
+  },
+  "css": {
+    "version": 1,
+    "text": "/* Studio: industrial grid, crisp typography and tactile dividers */\n::part(section) { border-radius: 6px; }\n::part(section-title) { letter-spacing: 0.6px; text-transform: uppercase; }\n::part(tile) { border-radius: 6px; }\n::part(hero-stat) { border-radius: 4px; }\n::part(greeting) { letter-spacing: -0.6px; }\n/* subtle bevel works once Everything is allowed */\n::part(tile) { box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "id": "t-oled000000000001",
+  "name": "OLED",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#38bdf8",
+  "userSeed": true,
+  "knobs": {
+    "surfaces": "outlined",
+    "roundness": "slight"
+  },
+  "app": "1.8.1",
+  "values": {
+    "dark": {
+      "page-bg": "#000000",
+      "section-bg": "#000000",
+      "section-outline": "#262626",
+      "section-outline-width": "1px",
+      "tile-bg": "#0a0a0a",
+      "tile-outline": "#2a2a2a",
+      "tile-outline-width": "1px",
+      "section-hero-bg": "#000000",
+      "hero-stat-bg": "#121212"
+    },
+    "light": {
+      "page-bg": "#ffffff",
+      "section-bg": "#ffffff",
+      "section-outline": "#d9d9d9",
+      "section-outline-width": "1px",
+      "tile-bg": "#f6f6f6",
+      "tile-outline": "#e0e0e0",
+      "tile-outline-width": "1px",
+      "section-hero-bg": "#f4f4f4",
+      "hero-stat-bg": "#e9e9e9"
+    }
+  }
+}

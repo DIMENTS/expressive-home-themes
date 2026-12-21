@@ -198,6 +198,10 @@ var rustigExpressive = {
 		"layer-nav-bar": "35",
 		"layer-dimmer": "71",
 		"layer-rest": "100",
+		"layer-pointer": "40",
+		"layer-wall-message": "85",
+		"layer-tile-resize": "3",
+		"layer-camera-fullscreen": "85",
 		"rest-unit": "min(100vw / 1280, 100dvh / 800)",
 		"rest-unit-portrait": "min(100vw / 800, 100dvh / 1280)",
 		"rest-pad-x": "64",
@@ -288,6 +292,7 @@ var rustigExpressive = {
 		"page-bg": "var(--c-surface-container)",
 		"page-fg": "var(--c-on-surface)",
 		"page-max-width": "1560px",
+		"page-wide-max-width": "1800px",
 		"page-pad": "var(--density-page-pad)",
 		"rail-width": "96px",
 		"rail-item-fg": "var(--c-on-surface-variant)",
@@ -321,6 +326,7 @@ var rustigExpressive = {
 		"section-count-fg": "var(--c-on-surface-variant)",
 		"section-hero-bg": "var(--c-primary-container)",
 		"section-hero-fg": "var(--c-on-primary-container)",
+		"section-frameless-pad": "4px 0",
 		"tile-bg": "var(--c-surface-container-high)",
 		"tile-fg": "var(--c-on-surface)",
 		"tile-state-fg": "var(--c-on-surface-variant)",
@@ -328,6 +334,8 @@ var rustigExpressive = {
 		"tile-on-fg": "var(--c-on-primary-container)",
 		"tile-alert-bg": "var(--c-error-container)",
 		"tile-alert-fg": "var(--c-on-error-container)",
+		"tile-warn-bg": "var(--c-warn-container)",
+		"tile-warn-fg": "var(--c-on-warn-container)",
 		"tile-radius": "var(--shape-xl)",
 		"tile-radius-pressed": "14px",
 		"tile-height": "var(--density-tile-height)",
@@ -340,15 +348,21 @@ var rustigExpressive = {
 		"tile-icon-on-fg": "var(--c-on-primary)",
 		"tile-icon-alert-bg": "var(--c-error)",
 		"tile-icon-alert-fg": "var(--c-on-error)",
+		"tile-icon-warn-bg": "var(--c-warn)",
+		"tile-icon-warn-fg": "var(--c-on-warn)",
 		"tile-cell-bg": "var(--c-surface)",
 		"tile-cell-radius": "var(--shape-md)",
 		"tile-value-small": "20px",
+		"tile-cell-warn-bg": "var(--c-warn-container)",
+		"tile-cell-warn-fg": "var(--c-on-warn-container)",
 		"tile-badge-fg": "var(--c-error)",
 		"tile-more-size": "36px",
 		"tile-unavailable-bg": "color-mix(in srgb, var(--c-on-surface) 5%, transparent)",
 		"tile-unavailable-ring": "2px",
 		"tile-unavailable-opacity": ".6",
 		"tile-wide-face-basis": "52%",
+		"tile-frameless-bg": "var(--section-bg)",
+		"tile-frameless-inner-bg": "var(--page-bg)",
 		"section-outline": "transparent",
 		"section-outline-width": "0px",
 		"tile-outline": "transparent",
@@ -386,6 +400,8 @@ var rustigExpressive = {
 		"control-large-value-size": "64px",
 		"control-unit-size": ".6em",
 		"hold-step": "200ms",
+		"kiosk-step": "1000ms",
+		"kiosk-hold-fill": "color-mix(in srgb, currentColor 26%, transparent)",
 		"control-large-width": "76px",
 		"control-held-width": "168px",
 		"top-window-height": "190px",
@@ -412,6 +428,7 @@ var rustigExpressive = {
 		"dimmer-fill-fg": "var(--c-on-primary)",
 		"dimmer-scrim": "color-mix(in srgb, var(--c-scrim) 18%, transparent)",
 		"hero-number-size": "var(--density-hero-size)",
+		"hero-narrow-number-size": "56px",
 		"hero-title-size": "var(--density-hero-title-size)",
 		"hero-stat-pad": "var(--density-stat-pad)",
 		"hero-stat-bg": "color-mix(in srgb, currentColor 8%, transparent)",
@@ -431,6 +448,11 @@ var rustigExpressive = {
 		"chart-line": "var(--c-primary)",
 		"chart-line-2": "var(--c-tertiary)",
 		"chart-line-width": "3px",
+		"chart-line-3": "var(--c-on-surface-variant)",
+		"chart-line-4": "var(--c-secondary)",
+		"chart-line-dash-2": "8 5",
+		"chart-line-dash-3": "2 4",
+		"chart-line-dash-4": "12 4 2 4",
 		"chart-area": "color-mix(in srgb, var(--c-primary) 20%, transparent)",
 		"chart-baseline": "color-mix(in srgb, currentColor 18%, transparent)",
 		"chart-label-fg": "color-mix(in srgb, currentColor 72%, transparent)",
@@ -463,6 +485,10 @@ var rustigExpressive = {
 		"section-own-title-icon-fg": "var(--c-primary)",
 		"tank-fill": "var(--c-tertiary)",
 		"tank-track": "color-mix(in srgb, var(--c-tertiary) 22%, transparent)",
+		"tank-warn-fill": "var(--tile-warn-fg)",
+		"tank-warn-track": "color-mix(in srgb, var(--tile-warn-fg) 22%, transparent)",
+		"tank-alert-fill": "var(--tile-alert-fg)",
+		"tank-alert-track": "color-mix(in srgb, var(--tile-alert-fg) 22%, transparent)",
 		"tank-bar-height": "20px",
 		"tank-compact-fill": "var(--c-tertiary-container)",
 		"flow-height": "var(--density-flow-height)",
@@ -554,6 +580,18 @@ var rustigExpressive = {
 		"snackbar-action": "var(--c-inverse-primary)",
 		"snackbar-radius": "var(--shape-lg)",
 		"snackbar-max-width": "560px",
+		"wall-message-bg": "var(--c-surface-container-high)",
+		"wall-message-fg": "var(--c-on-surface)",
+		"wall-message-muted": "var(--c-on-surface-variant)",
+		"wall-message-icon-bg": "var(--c-primary-container)",
+		"wall-message-icon-fg": "var(--c-on-primary-container)",
+		"wall-message-icon-box": "44px",
+		"wall-message-width": "560px",
+		"wall-message-rest-width": "720px",
+		"wall-message-radius": "var(--shape-2xl)",
+		"wall-message-text-size": "26px",
+		"wall-message-text-line": "1.25",
+		"wall-message-lines": "4",
 		"banner-text-min": "260px",
 		"banner-wave-width": "96px",
 		"banner-wave-height": "12px",
@@ -592,6 +630,10 @@ var rustigExpressive = {
 		"add-slot-fg": "var(--c-on-surface-variant)",
 		"add-slot-border-width": "2px",
 		"add-slot-height": "var(--button-height)",
+		"resize-handle-size": "16px",
+		"resize-handle-inset": "6px",
+		"resize-handle-stroke": "2px",
+		"resize-badge-pad": "2px 8px",
 		"drag-lift-scale": "1.03",
 		"drag-shadow": "var(--shadow-overlay)",
 		"drop-bg": "color-mix(in srgb, var(--c-primary) 12%, transparent)",
@@ -604,6 +646,48 @@ var rustigExpressive = {
 		"news-icon-box": "40px",
 		"rail-badge-size": "8px",
 		"rail-badge-bg": "var(--c-primary)",
+		"onboarding-stage-height": "440px",
+		"onboarding-stage-phone": "208px",
+		"onboarding-board-max": "480px",
+		"onboarding-panel-min": "600px",
+		"onboarding-dot-size": "10px",
+		"onboarding-dot-current": "22px",
+		"onboarding-badge-size": "28px",
+		"onboarding-art-size": "112px",
+		"onboarding-art-icon": "56px",
+		"onboarding-option-min": "150px",
+		"onboarding-pick-height": "56px",
+		"onboarding-check-size": "32px",
+		"onboarding-check-bg": "var(--c-primary)",
+		"onboarding-check-fg": "var(--c-on-primary)",
+		"onboarding-todo-bg": "var(--c-surface-container-highest)",
+		"onboarding-shift": "24px",
+		"onboarding-rise": "20px",
+		"onboarding-arrive-scale": ".92",
+		"onboarding-stagger": "60ms",
+		"mini-board-radius": "var(--shape-xl)",
+		"mini-tile-height": "30px",
+		"mini-tile-compact": "22px",
+		"mini-hero-height": "84px",
+		"mini-dot-size": "12px",
+		"mini-mark-height": "6px",
+		"mini-icon-box": "18px",
+		"next-bg": "var(--section-bg)",
+		"next-fg": "var(--section-fg)",
+		"next-radius": "var(--shape-xl)",
+		"next-row-height": "56px",
+		"next-step-min": "200px",
+		"next-icon-bg": "var(--c-secondary-container)",
+		"next-icon-fg": "var(--c-on-secondary-container)",
+		"next-icon-box": "40px",
+		"next-done-bg": "var(--c-primary)",
+		"next-done-fg": "var(--c-on-primary)",
+		"pointer-bg": "var(--c-inverse-surface)",
+		"pointer-fg": "var(--c-inverse-on-surface)",
+		"pointer-radius": "var(--shape-lg)",
+		"pointer-width": "260px",
+		"pointer-arrow": "8px",
+		"pointer-gap": "12px",
 		"chip-add-border": "var(--c-outline)",
 		"chip-add-fg": "var(--c-on-surface-variant)",
 		"icon-scroll-height": "260px",
@@ -627,6 +711,12 @@ var rustigExpressive = {
 		"rest-night-bg": "#000000",
 		"rest-night-fg": "#3a3f38",
 		"rest-night-alarm": "#96423b",
+		"rest-night-message-bg": "#0b0c0b",
+		"rest-night-message-fg": "#8a9086",
+		"rest-night-message-muted": "#5f655c",
+		"rest-night-message-line": "#1e211d",
+		"rest-night-message-line-width": "1px",
+		"rest-night-message-icon-bg": "#1a1d19",
 		"widget-clock-size": "var(--density-greeting-size)",
 		"widget-clock-wide-size": "calc(var(--density-greeting-size) * 1.45)",
 		"widget-note-accent-bg": "var(--c-inverse-surface)",
@@ -635,6 +725,8 @@ var rustigExpressive = {
 		"widget-note-accent-icon-fg": "var(--c-inverse-surface)",
 		"widget-note-lines": "6",
 		"widget-note-wide-lines": "4",
+		"widget-note-tall-lines": "8",
+		"widget-note-extra-lines": "14",
 		"widget-link-arrow-bg": "var(--c-primary)",
 		"widget-link-arrow-fg": "var(--c-on-primary)",
 		"widget-max-height": "calc(var(--tile-height) * 4)",
@@ -643,7 +735,66 @@ var rustigExpressive = {
 		"widget-gauge-stroke": "14",
 		"widget-gauge-lift": "34px",
 		"widget-gauge-fill": "var(--slider-fill)",
-		"widget-gauge-track": "var(--slider-track)"
+		"widget-gauge-track": "var(--slider-track)",
+		"widget-weather-icon": "var(--c-primary)",
+		"widget-weather-icon-size": "36px",
+		"widget-weather-small-icon-size": "22px",
+		"widget-weather-rule": "var(--c-outline-variant)",
+		"widget-weather-rule-width": "1px",
+		"calendar-1": "var(--c-primary)",
+		"calendar-2": "var(--c-tertiary)",
+		"calendar-3": "var(--c-secondary)",
+		"calendar-4": "oklch(from var(--c-primary) l c calc(h + 60))",
+		"calendar-5": "oklch(from var(--c-primary) l c calc(h + 180))",
+		"calendar-6": "oklch(from var(--c-primary) l c calc(h + 300))",
+		"widget-calendar-dot-size": "10px",
+		"widget-calendar-time-width": "58px",
+		"widget-calendar-range-width": "120px",
+		"widget-calendar-rule": "var(--c-outline-variant)",
+		"widget-calendar-rule-width": "1px",
+		"widget-calendar-now-bg": "var(--tile-cell-bg)",
+		"widget-calendar-chip-bg": "var(--tile-cell-bg)",
+		"widget-calendar-chip-height": "32px",
+		"widget-calendar-chip-icon-size": "18px",
+		"widget-energy-icon": "var(--c-primary)",
+		"widget-energy-icon-size": "36px",
+		"widget-energy-sun": "var(--c-primary)",
+		"widget-energy-use": "var(--c-tertiary)",
+		"widget-energy-axis": "var(--c-outline-variant)",
+		"widget-energy-chart-height": "76px",
+		"widget-energy-device-bar": "var(--c-tertiary)",
+		"widget-energy-device-bar-height": "8px",
+		"widget-energy-name-width": "120px",
+		"widget-energy-line-max": "60cqi",
+		"widget-mood-pill-bg": "var(--c-tertiary-container)",
+		"widget-mood-pill-fg": "var(--c-on-tertiary-container)",
+		"widget-mood-done-bg": "var(--c-tertiary)",
+		"widget-mood-done-fg": "var(--c-on-tertiary)",
+		"widget-mood-pill-height": "var(--target-min)",
+		"widget-mood-plus-border-width": "1px",
+		"widget-person-bg": "var(--c-primary-container)",
+		"widget-person-fg": "var(--c-on-primary-container)",
+		"widget-person-away-ring": "var(--c-outline)",
+		"widget-person-size": "32px",
+		"widget-person-badge-size": "var(--icon-xs)",
+		"widget-person-ring-width": "1.5px",
+		"widget-timeline-time-fg": "var(--tile-state-fg)",
+		"widget-timeline-rule": "var(--c-outline-variant)",
+		"widget-timeline-rule-width": "1px",
+		"widget-chart-strip-height": "36px",
+		"camera-bg": "var(--c-surface-container-highest)",
+		"camera-fg": "var(--c-on-surface)",
+		"camera-scrim": "linear-gradient(to top, color-mix(in srgb, var(--c-scrim) 82%, transparent), color-mix(in srgb, var(--c-scrim) 32%, transparent) 55%, transparent)",
+		"camera-scrim-fg": "#ffffff",
+		"camera-radius": "var(--tile-radius)",
+		"camera-badge-bg": "color-mix(in srgb, var(--c-scrim) 72%, transparent)",
+		"camera-badge-fg": "#ffffff",
+		"camera-motion-outline": "var(--c-primary)",
+		"camera-ratio": "16 / 9",
+		"camera-outline-width": "2px",
+		"camera-badge-pad": "4px 10px",
+		"camera-min-height": "160px",
+		"camera-view-max-height": "60dvh"
 	}
 };
 Object.freeze({
@@ -862,6 +1013,28 @@ var TEXT_PAIRS = Object.freeze([
 		min: 4.5
 	},
 	{
+		id: "tile-warn",
+		fg: "--tile-warn-fg",
+		stack: ["--tile-warn-bg", ...section],
+		min: 4.5
+	},
+	{
+		id: "tile-icon-warn",
+		fg: "--tile-icon-warn-fg",
+		stack: [
+			"--tile-icon-warn-bg",
+			"--tile-warn-bg",
+			...section
+		],
+		min: 3
+	},
+	{
+		id: "tile-cell-warn",
+		fg: "--tile-cell-warn-fg",
+		stack: ["--tile-cell-warn-bg", ...tile],
+		min: 4.5
+	},
+	{
 		id: "flow",
 		fg: "--flow-fg",
 		stack: ["--flow-bg", ...section],
@@ -939,6 +1112,42 @@ var TEXT_PAIRS = Object.freeze([
 		stack: ["--chart-tile-area", ...tile],
 		current: "--tile-fg",
 		min: 4.5
+	},
+	{
+		id: "mood",
+		fg: "--widget-mood-pill-fg",
+		stack: ["--widget-mood-pill-bg", ...tile],
+		min: 4.5
+	},
+	{
+		id: "mood-done",
+		fg: "--widget-mood-done-fg",
+		stack: ["--widget-mood-done-bg", ...tile],
+		min: 4.5
+	},
+	{
+		id: "person",
+		fg: "--widget-person-fg",
+		stack: ["--widget-person-bg", ...tile],
+		min: 4.5
+	},
+	{
+		id: "timeline-time",
+		fg: "--widget-timeline-time-fg",
+		stack: tile,
+		min: 4.5
+	},
+	{
+		id: "chart-line-3",
+		fg: "--chart-line-3",
+		stack: ["--sheet-row-bg", "--sheet-bg"],
+		min: 3
+	},
+	{
+		id: "chart-line-4",
+		fg: "--chart-line-4",
+		stack: ["--sheet-row-bg", "--sheet-bg"],
+		min: 3
 	}
 ]);
 /**
@@ -1015,380 +1224,6 @@ function dangerStandsOut(tokens) {
 	if (!plain || !alert) return false;
 	return plain.every((a) => alert.every((b) => distance$1(a, b) >= DANGER_DISTANCE));
 }
-// src/theme/bases.ts
-/** The knobs a built-in style starts with. */
-var BASE_KNOBS = {
-	rustig: {},
-	leeg: {},
-	uitbundig: {
-		strength: "vivid",
-		roundness: "very-round"
-	},
-	glas: {
-		surfaces: "see-through",
-		background: "gradient",
-		strength: "vivid"
-	},
-	helder: {
-		contrast: "highest",
-		surfaces: "outlined",
-		weight: 800,
-		roundness: "slight"
-	}
-};
-/** A tile that is on in the strong colour of the theme, with a light slider on it. */
-var STRONG_TILES = {
-	"tile-on-bg": "var(--c-primary)",
-	"tile-on-fg": "var(--c-on-primary)",
-	"tile-icon-on-bg": "var(--c-on-primary)",
-	"tile-icon-on-fg": "var(--c-primary)",
-	"tile-on-slider-fill": "var(--c-on-primary)",
-	"tile-on-slider-track": "color-mix(in srgb, var(--c-on-primary) 30%, transparent)"
-};
-/** What a built-in style sets of its own in layer 3, apart from its knobs. Only names that follow colour roles. */
-var BASE_COMPONENTS = {
-	rustig: {},
-	leeg: {},
-	uitbundig: {
-		...STRONG_TILES,
-		"page-bg": "color-mix(in srgb, var(--c-primary-container) 42%, var(--c-surface-container))",
-		"section-hero-bg": "var(--c-tertiary-container)",
-		"section-hero-fg": "var(--c-on-tertiary-container)"
-	},
-	glas: {
-		"tile-on-bg": "color-mix(in srgb, var(--c-surface-bright) 92%, transparent)",
-		"tile-on-fg": "var(--c-on-surface)",
-		"tile-icon-on-bg": "var(--c-primary)",
-		"tile-icon-on-fg": "var(--c-on-primary)"
-	},
-	helder: {
-		...STRONG_TILES,
-		"page-bg": "var(--c-surface)",
-		"tile-bg": "var(--c-surface)",
-		"tile-state-fg": "var(--c-on-surface)",
-		"section-hero-bg": "var(--c-primary)",
-		"section-hero-fg": "var(--c-on-primary)",
-		"hero-wave-fg": "var(--c-on-primary)",
-		"hero-wave-track": "color-mix(in srgb, var(--c-on-primary) 30%, transparent)",
-		"hero-chart-line": "var(--c-on-primary)",
-		"hero-chart-line-2": "color-mix(in srgb, var(--c-on-primary) 70%, transparent)",
-		"hero-chart-area": "color-mix(in srgb, var(--c-on-primary) 20%, transparent)",
-		"chart-tile-area": "color-mix(in srgb, var(--tile-fg) 26%, transparent)"
-	}
-};
-/**
-* Names no theme may set: danger and faults read the same everywhere, layers stay in their order, a finger always has
-* room, holding takes as long, and the sizes code works out itself stay the ones it expects.
-*/
-var PROTECTED_NAMES = Object.freeze([
-	"--tile-alert-bg",
-	"--tile-alert-fg",
-	"--tile-icon-alert-bg",
-	"--tile-icon-alert-fg",
-	"--tile-badge-fg",
-	"--chip-alert-bg",
-	"--chip-alert-fg",
-	"--banner-bg",
-	"--banner-fg",
-	"--button-danger-fg",
-	"--field-error",
-	"--rest-alarm-bg",
-	"--rest-alarm-fg",
-	"--rest-night-alarm",
-	...Object.keys(rustigExpressive.system).filter((name) => name.startsWith("layer-")).map((name) => `--${name}`),
-	"--target-min",
-	"--hold-step",
-	"--space-8",
-	"--nav-bar-height",
-	"--dimmer-height",
-	"--dimmer-grow",
-	"--hero-wave-length",
-	"--hero-wave-amplitude",
-	"--hero-wave-gap",
-	"--hero-wave-height",
-	"--banner-wave-width",
-	"--banner-wave-height",
-	"--banner-wave-length",
-	"--banner-wave-amplitude",
-	"--rest-night-shift-x",
-	"--rest-night-shift-y",
-	"--motion-drift",
-	"--ramp-hue",
-	"--ramp-temperature",
-	"--rest-warn-bg",
-	"--rest-warn-fg"
-]);
-/** The colour roles that always stay the dashboard's. */
-var DASHBOARD_ROLES = /* @__PURE__ */ new Set([
-	"--c-error",
-	"--c-on-error",
-	"--c-error-container",
-	"--c-on-error-container"
-]);
-// src/theme/knobs.ts
-/** The shape scale per roundness; `round` is Rustig's own. */
-var SHAPES = {
-	"square": {
-		"shape-xs": "2px",
-		"shape-sm": "2px",
-		"shape-md": "4px",
-		"shape-lg": "4px",
-		"shape-xl": "6px",
-		"shape-2xl": "8px",
-		"shape-full": "8px"
-	},
-	"slight": {
-		"shape-xs": "2px",
-		"shape-sm": "4px",
-		"shape-md": "8px",
-		"shape-lg": "10px",
-		"shape-xl": "12px",
-		"shape-2xl": "16px",
-		"shape-full": "999px"
-	},
-	"round": {
-		"shape-xs": "4px",
-		"shape-sm": "8px",
-		"shape-md": "12px",
-		"shape-lg": "16px",
-		"shape-xl": "20px",
-		"shape-2xl": "28px",
-		"shape-full": "999px"
-	},
-	"very-round": {
-		"shape-xs": "6px",
-		"shape-sm": "12px",
-		"shape-md": "16px",
-		"shape-lg": "24px",
-		"shape-xl": "28px",
-		"shape-2xl": "36px",
-		"shape-full": "999px"
-	}
-};
-var LETTERS = {
-	sans: "\"Google Sans Flex Variable\", \"Google Sans Flex\", system-ui, \"Segoe UI\", sans-serif",
-	system: "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
-	serif: "Georgia, \"Iowan Old Style\", \"Times New Roman\", serif"
-};
-var SCHEMES$1 = {
-	grey: "monochrome",
-	soft: "neutral",
-	normal: "tonalSpot",
-	vivid: "vibrant"
-};
-var CONTRASTS = {
-	normal: 0,
-	high: .5,
-	highest: 1
-};
-var SEE_THROUGH = {
-	"section-bg": "color-mix(in srgb, var(--c-surface) 46%, transparent)",
-	"section-hero-bg": "color-mix(in srgb, var(--c-primary-container) 70%, transparent)",
-	"tile-bg": "color-mix(in srgb, var(--c-surface-container-high) 42%, transparent)",
-	"tile-icon-bg": "color-mix(in srgb, var(--c-surface) 72%, transparent)",
-	"tile-cell-bg": "color-mix(in srgb, var(--c-surface) 60%, transparent)",
-	"chip-bg": "color-mix(in srgb, var(--c-surface) 66%, transparent)"
-};
-var OUTLINED = {
-	"section-outline": "var(--c-on-surface)",
-	"section-outline-width": "2px",
-	"tile-outline": "var(--c-on-surface)",
-	"tile-outline-width": "2px"
-};
-var GRADIENT = "linear-gradient(160deg, var(--c-primary-container), var(--c-tertiary-container) 55%, var(--c-secondary-container))";
-/**
-* What the knobs change in layer 2: shape, letter and weight. Only what differs from Rustig, so that Rustig's own knobs
-* give exactly Rustig's tokens.
-*/
-function knobSystem(knobs) {
-	const values = {};
-	if (knobs.roundness !== RUSTIG_KNOBS.roundness) Object.assign(values, SHAPES[knobs.roundness]);
-	if (knobs.letter !== RUSTIG_KNOBS.letter) values["font-family"] = LETTERS[knobs.letter];
-	if (knobs.weight !== RUSTIG_KNOBS.weight) {
-		values["weight-strong"] = String(knobs.weight);
-		values["weight-medium"] = String(knobs.weight - 100);
-	}
-	return values;
-}
-/** What the knobs change in layer 3: the surfaces, the page behind them, and the radius of a pressed tile with the shapes. */
-function knobComponents(knobs) {
-	const values = {};
-	if (knobs.roundness !== RUSTIG_KNOBS.roundness) values["tile-radius-pressed"] = "var(--shape-lg)";
-	if (knobs.surfaces === "see-through") Object.assign(values, SEE_THROUGH);
-	if (knobs.surfaces === "outlined") Object.assign(values, OUTLINED);
-	if (knobs.background === "gradient") values["page-bg"] = GRADIENT;
-	return values;
-}
-// src/theme/leeg.ts
-/**
-* The empty base: no Material. Plain colours of its own (white and grey with black text and one accent; nearly black
-* with white text in the dark), square corners, the system letter, no motion and a straight line in the hero.
-* A base colour of the device, the house or a section sets only the accent; the texts on it are black or white.
-*/
-var SYSTEM_LETTER = "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif";
-/** The accent when nobody chose a colour. */
-var ACCENT = {
-	light: "#1d4ed8",
-	dark: "#7aa2ff"
-};
-var NEUTRAL = {
-	light: {
-		"secondary": "#4b5563",
-		"on-secondary": "#ffffff",
-		"secondary-container": "#e5e7eb",
-		"on-secondary-container": "#111827",
-		"surface": "#ffffff",
-		"surface-dim": "#e5e7eb",
-		"surface-bright": "#ffffff",
-		"surface-container-lowest": "#ffffff",
-		"surface-container-low": "#f9fafb",
-		"surface-container": "#f3f4f6",
-		"surface-container-high": "#eceef1",
-		"surface-container-highest": "#e5e7eb",
-		"on-surface": "#111111",
-		"on-surface-variant": "#374151",
-		"outline": "#6b7280",
-		"outline-variant": "#d1d5db",
-		"inverse-surface": "#111111",
-		"inverse-on-surface": "#ffffff",
-		"scrim": "#000000",
-		"shadow": "#000000"
-	},
-	dark: {
-		"secondary": "#9ca3af",
-		"on-secondary": "#111111",
-		"secondary-container": "#2a2d33",
-		"on-secondary-container": "#e5e7eb",
-		"surface": "#0d0d0f",
-		"surface-dim": "#0d0d0f",
-		"surface-bright": "#26282c",
-		"surface-container-lowest": "#08080a",
-		"surface-container-low": "#131417",
-		"surface-container": "#17181b",
-		"surface-container-high": "#1f2024",
-		"surface-container-highest": "#2a2b30",
-		"on-surface": "#f5f5f5",
-		"on-surface-variant": "#b4b8bf",
-		"outline": "#8b9099",
-		"outline-variant": "#3a3d44",
-		"inverse-surface": "#f5f5f5",
-		"inverse-on-surface": "#111111",
-		"scrim": "#000000",
-		"shadow": "#000000"
-	}
-};
-/** How much of the accent a container has over the surface. */
-var CONTAINER_SHARE = {
-	light: .18,
-	dark: .4
-};
-var rgb = (value) => ({
-	r: parseInt(value.slice(1, 3), 16) / 255,
-	g: parseInt(value.slice(3, 5), 16) / 255,
-	b: parseInt(value.slice(5, 7), 16) / 255,
-	a: 1
-});
-var hexOf = ({ r, g, b }) => `#${[
-	r,
-	g,
-	b
-].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("")}`;
-var mixed = (a, b, share) => {
-	const [x, y] = [rgb(a), rgb(b)];
-	return hexOf({
-		r: x.r * share + y.r * (1 - share),
-		g: x.g * share + y.g * (1 - share),
-		b: x.b * share + y.b * (1 - share),
-		a: 1
-	});
-};
-/** Black or white, whichever stands out more. */
-var textOn = (ground) => contrastOf(rgb("#111111"), rgb(ground)) >= contrastOf(rgb("#ffffff"), rgb(ground)) ? "#111111" : "#ffffff";
-/** With room to spare: a mark in a chart lies on a faint band of its own as well. */
-var stands = (mark, ground) => contrastOf(rgb(mark), rgb(ground)) >= 3.5;
-/** The colours of the empty base for light or dark, with the accent chosen (null: its own blue). */
-function leegColours(mode, chosen) {
-	const accent = (chosen ?? ACCENT[mode]).toLowerCase();
-	const neutral = NEUTRAL[mode];
-	const container = mixed(accent, neutral["surface"], CONTAINER_SHARE[mode]);
-	const onContainer = textOn(container);
-	const roles = {
-		...neutral,
-		"primary": accent,
-		"on-primary": textOn(accent),
-		"primary-container": container,
-		"on-primary-container": onContainer,
-		"tertiary": accent,
-		"on-tertiary": textOn(accent),
-		"tertiary-container": container,
-		"on-tertiary-container": onContainer,
-		"inverse-primary": mixed(accent, neutral["inverse-surface"], .5)
-	};
-	const onContainerMark = stands(accent, container) ? "var(--c-primary)" : "var(--c-on-primary-container)";
-	const onRowMark = stands(accent, neutral["surface-container-high"]) && stands(accent, neutral["surface"]) ? "var(--c-primary)" : "var(--c-on-surface)";
-	return {
-		roles: Object.fromEntries(Object.entries(roles).map(([role, value]) => [`--c-${role}`, value])),
-		marks: {
-			"--tile-on-slider-fill": onContainerMark,
-			"--hero-wave-fg": onContainerMark,
-			"--hero-chart-line": onContainerMark,
-			"--chart-line": onRowMark,
-			"--chart-band-on": onRowMark
-		}
-	};
-}
-/** A base colour that is Rustig's own is no choice: the empty base keeps its own accent then. */
-var chosenAccent = (seed) => seed.toLowerCase() === rustigExpressive.color.defaultSeed ? null : seed;
-/** What the empty base sets in layer 2: square corners, the system letter, no motion. */
-var LEEG_SYSTEM = Object.freeze({
-	"shape-xs": "0px",
-	"shape-sm": "0px",
-	"shape-md": "0px",
-	"shape-lg": "0px",
-	"shape-xl": "0px",
-	"shape-2xl": "0px",
-	"shape-circle": "inset(0)",
-	"shape-cookie": "inset(0)",
-	"shape-clover": "inset(0)",
-	"shape-flower": "inset(0)",
-	"font-family": SYSTEM_LETTER,
-	"motion-spatial": "0ms",
-	"motion-effects": "0ms",
-	"duration-spatial": "0ms",
-	"motion-arrive": "0ms",
-	"motion-wave": "0s",
-	"motion-banner-wave": "0s",
-	"press-scale": "1"
-});
-/** What the empty base sets in layer 3: a straight line in the hero and square pressed tiles. */
-var LEEG_COMPONENTS = Object.freeze({
-	"hero-wave-scale": "0",
-	"tile-radius-pressed": "var(--shape-lg)",
-	"flow-press-scale": "1",
-	"drag-lift-scale": "1"
-});
-// src/theme/shapes.ts
-/**
-* A rounded blob as a CSS polygon: `lobes` bulges of relative size `amplitude`.
-* Every shape has the same number of points, so the browser can morph between them.
-* The circle is (0, 0), the cookie (12, 0.05), the clover (4, 0.13) and the flower (8, 0.08).
-*/
-function blobPolygon(lobes, amplitude, points = 96) {
-	const corners = [];
-	for (let i = 0; i < points; i += 1) {
-		const angle = i / points * Math.PI * 2;
-		const radius = 50 * (1 - amplitude + amplitude * Math.cos(lobes * angle));
-		corners.push(`${(50 + radius * Math.cos(angle)).toFixed(2)}% ${(50 + radius * Math.sin(angle)).toFixed(2)}%`);
-	}
-	return `polygon(${corners.join(",")})`;
-}
-/** The four shapes of the design system, as CSS custom properties. */
-var SHAPE_TOKENS = Object.freeze({
-	"--shape-circle": blobPolygon(0, 0),
-	"--shape-cookie": blobPolygon(12, .05),
-	"--shape-clover": blobPolygon(4, .13),
-	"--shape-flower": blobPolygon(8, .08)
-});
 // node_modules/@material/material-color-utilities/utils/math_utils.js
 /**
 * @license
@@ -1470,6 +1305,23 @@ function sanitizeDegreesDouble(degrees) {
 	degrees = degrees % 360;
 	if (degrees < 0) degrees = degrees + 360;
 	return degrees;
+}
+/**
+* Sign of direction change needed to travel from one angle to
+* another.
+*
+* For angles that are 180 degrees apart from each other, both
+* directions have the same travel distance, so either direction is
+* shortest. The value 1.0 is returned in this case.
+*
+* @param from The angle travel starts from, in degrees.
+* @param to The angle travel ends at, in degrees.
+* @return -1 if decreasing from leads to the shortest travel
+* distance, 1 if increasing from leads to the shortest travel
+* distance.
+*/
+function rotationDirection(from, to) {
+	return sanitizeDegreesDouble(to - from) <= 180 ? 1 : -1;
 }
 /**
 * Distance of two points on a circle, represented using degrees.
@@ -2939,6 +2791,69 @@ var Hct = class Hct {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+/**
+* Functions for blending in HCT and CAM16.
+*/
+var Blend = class Blend {
+	/**
+	* Blend the design color's HCT hue towards the key color's HCT
+	* hue, in a way that leaves the original color recognizable and
+	* recognizably shifted towards the key color.
+	*
+	* @param designColor ARGB representation of an arbitrary color.
+	* @param sourceColor ARGB representation of the main theme color.
+	* @return The design color with a hue shifted towards the
+	* system's color, a slightly warmer/cooler variant of the design
+	* color's hue.
+	*/
+	static harmonize(designColor, sourceColor) {
+		const fromHct = Hct.fromInt(designColor);
+		const toHct = Hct.fromInt(sourceColor);
+		const differenceDegrees$2 = differenceDegrees(fromHct.hue, toHct.hue);
+		const rotationDegrees = Math.min(differenceDegrees$2 * .5, 15);
+		const outputHue = sanitizeDegreesDouble(fromHct.hue + rotationDegrees * rotationDirection(fromHct.hue, toHct.hue));
+		return Hct.from(outputHue, fromHct.chroma, fromHct.tone).toInt();
+	}
+	/**
+	* Blends hue from one color into another. The chroma and tone of
+	* the original color are maintained.
+	*
+	* @param from ARGB representation of color
+	* @param to ARGB representation of color
+	* @param amount how much blending to perform; 0.0 >= and <= 1.0
+	* @return from, with a hue blended towards to. Chroma and tone
+	* are constant.
+	*/
+	static hctHue(from, to, amount) {
+		const ucs = Blend.cam16Ucs(from, to, amount);
+		const ucsCam = Cam16.fromInt(ucs);
+		const fromCam = Cam16.fromInt(from);
+		return Hct.from(ucsCam.hue, fromCam.chroma, lstarFromArgb(from)).toInt();
+	}
+	/**
+	* Blend in CAM16-UCS space.
+	*
+	* @param from ARGB representation of color
+	* @param to ARGB representation of color
+	* @param amount how much blending to perform; 0.0 >= and <= 1.0
+	* @return from, blended towards to. Hue, chroma, and tone will
+	* change.
+	*/
+	static cam16Ucs(from, to, amount) {
+		const fromCam = Cam16.fromInt(from);
+		const toCam = Cam16.fromInt(to);
+		const fromJ = fromCam.jstar;
+		const fromA = fromCam.astar;
+		const fromB = fromCam.bstar;
+		const toJ = toCam.jstar;
+		const toA = toCam.astar;
+		const toB = toCam.bstar;
+		const jstar = fromJ + (toJ - fromJ) * amount;
+		const astar = fromA + (toA - fromA) * amount;
+		const bstar = fromB + (toB - fromB) * amount;
+		return Cam16.fromUcs(jstar, astar, bstar).toInt();
+	}
+};
 // node_modules/@material/material-color-utilities/contrast/contrast.js
 /**
 * @license
@@ -6963,6 +6878,28 @@ function parseIntHex(value) {
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+// src/theme/shapes.ts
+/**
+* A rounded blob as a CSS polygon: `lobes` bulges of relative size `amplitude`.
+* Every shape has the same number of points, so the browser can morph between them.
+* The circle is (0, 0), the cookie (12, 0.05), the clover (4, 0.13) and the flower (8, 0.08).
+*/
+function blobPolygon(lobes, amplitude, points = 96) {
+	const corners = [];
+	for (let i = 0; i < points; i += 1) {
+		const angle = i / points * Math.PI * 2;
+		const radius = 50 * (1 - amplitude + amplitude * Math.cos(lobes * angle));
+		corners.push(`${(50 + radius * Math.cos(angle)).toFixed(2)}% ${(50 + radius * Math.sin(angle)).toFixed(2)}%`);
+	}
+	return `polygon(${corners.join(",")})`;
+}
+/** The four shapes of the design system, as CSS custom properties. */
+var SHAPE_TOKENS = Object.freeze({
+	"--shape-circle": blobPolygon(0, 0),
+	"--shape-cookie": blobPolygon(12, .05),
+	"--shape-clover": blobPolygon(4, .13),
+	"--shape-flower": blobPolygon(8, .08)
+});
 // src/theme/engine.ts
 var COLOR_ROLES = [
 	"primary",
@@ -7003,18 +6940,19 @@ var toCamelCase = (role) => role.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 function isValidSeed(text) {
 	return /^#[0-9a-fA-F]{6}$/.test(text);
 }
+/** With the sun is decided by the page from the weather; what reaches here without it follows the system. */
 function resolveMode(preference, systemPrefersDark) {
-	if (preference === "auto") return systemPrefersDark ? "dark" : "light";
+	if (preference === "auto" || preference === "sun") return systemPrefersDark ? "dark" : "light";
 	return preference;
 }
-var SCHEMES = {
+var SCHEMES$1 = {
 	monochrome: SchemeMonochrome,
 	neutral: SchemeNeutral,
 	tonalSpot: SchemeTonalSpot,
 	vibrant: SchemeVibrant
 };
 function colorTokens(seed, mode, contrast, schemeName = "tonalSpot") {
-	const scheme = new SCHEMES[schemeName](Hct.fromInt(argbFromHex(seed)), mode === "dark", contrast);
+	const scheme = new SCHEMES$1[schemeName](Hct.fromInt(argbFromHex(seed)), mode === "dark", contrast);
 	const tokens = {};
 	for (const role of [...COLOR_ROLES, ...EXTRA_ROLES]) {
 		const argb = scheme[toCamelCase(role)];
@@ -7022,6 +6960,405 @@ function colorTokens(seed, mode, contrast, schemeName = "tonalSpot") {
 	}
 	return tokens;
 }
+/** The roles of attention, beside those of the scheme: an amber in every style. */
+var WARN_ROLES = Object.freeze([
+	"warn",
+	"on-warn",
+	"warn-container",
+	"on-warn-container"
+]);
+var WARN_AMBER = "#f4a300";
+/** Towards red, harmonising would make attention look like danger; towards green, like a lime. */
+var WARN_HUE = {
+	min: 70,
+	max: 95
+};
+/**
+* Attention: an amber moved a little towards the seed, as the error roles are worked out, with the same contrast. Its
+* hue stays between 70° and 95°, so it never reads as the red of danger.
+*/
+function warnRoles(seed, mode, contrast) {
+	const amber = Hct.fromInt(Blend.harmonize(argbFromHex(WARN_AMBER), argbFromHex(seed)));
+	const hue = Math.min(WARN_HUE.max, Math.max(WARN_HUE.min, amber.hue));
+	const scheme = new DynamicScheme({
+		sourceColorHct: Hct.fromInt(argbFromHex(seed)),
+		variant: Variant.TONAL_SPOT,
+		contrastLevel: contrast,
+		isDark: mode === "dark",
+		errorPalette: TonalPalette.fromHueAndChroma(hue, amber.chroma)
+	});
+	const colours = [
+		scheme.error,
+		scheme.onError,
+		scheme.errorContainer,
+		scheme.onErrorContainer
+	];
+	return Object.fromEntries(WARN_ROLES.map((role, index) => [`--c-${role}`, hexFromArgb(colours[index]).toLowerCase()]));
+}
+[...WARN_ROLES.map((role) => `--c-${role}`)];
+// src/theme/bases.ts
+/** The knobs a built-in style starts with. */
+var BASE_KNOBS = {
+	rustig: {},
+	leeg: {},
+	uitbundig: {
+		strength: "vivid",
+		roundness: "very-round"
+	},
+	glas: {
+		surfaces: "see-through",
+		background: "gradient",
+		strength: "vivid"
+	},
+	helder: {
+		contrast: "highest",
+		surfaces: "outlined",
+		weight: 800,
+		roundness: "slight"
+	}
+};
+/** A tile that is on in the strong colour of the theme, with a light slider on it. */
+var STRONG_TILES = {
+	"tile-on-bg": "var(--c-primary)",
+	"tile-on-fg": "var(--c-on-primary)",
+	"tile-icon-on-bg": "var(--c-on-primary)",
+	"tile-icon-on-fg": "var(--c-primary)",
+	"tile-on-slider-fill": "var(--c-on-primary)",
+	"tile-on-slider-track": "color-mix(in srgb, var(--c-on-primary) 30%, transparent)"
+};
+/** What a built-in style sets of its own in layer 3, apart from its knobs. Only names that follow colour roles. */
+var BASE_COMPONENTS = {
+	rustig: {},
+	leeg: {},
+	uitbundig: {
+		...STRONG_TILES,
+		"page-bg": "color-mix(in srgb, var(--c-primary-container) 42%, var(--c-surface-container))",
+		"section-hero-bg": "var(--c-tertiary-container)",
+		"section-hero-fg": "var(--c-on-tertiary-container)"
+	},
+	glas: {
+		"tile-on-bg": "color-mix(in srgb, var(--c-surface-bright) 92%, transparent)",
+		"tile-on-fg": "var(--c-on-surface)",
+		"tile-icon-on-bg": "var(--c-primary)",
+		"tile-icon-on-fg": "var(--c-on-primary)"
+	},
+	helder: {
+		...STRONG_TILES,
+		"page-bg": "var(--c-surface)",
+		"tile-bg": "var(--c-surface)",
+		"tile-state-fg": "var(--c-on-surface)",
+		"section-hero-bg": "var(--c-primary)",
+		"section-hero-fg": "var(--c-on-primary)",
+		"hero-wave-fg": "var(--c-on-primary)",
+		"hero-wave-track": "color-mix(in srgb, var(--c-on-primary) 30%, transparent)",
+		"hero-chart-line": "var(--c-on-primary)",
+		"hero-chart-line-2": "color-mix(in srgb, var(--c-on-primary) 70%, transparent)",
+		"hero-chart-area": "color-mix(in srgb, var(--c-on-primary) 20%, transparent)",
+		"chart-tile-area": "color-mix(in srgb, var(--tile-fg) 26%, transparent)"
+	}
+};
+/**
+* Names no theme may set: danger and faults read the same everywhere, layers stay in their order, a finger always has
+* room, holding takes as long, and the sizes code works out itself stay the ones it expects.
+*/
+var PROTECTED_NAMES = Object.freeze([
+	"--tile-alert-bg",
+	"--tile-alert-fg",
+	"--tile-icon-alert-bg",
+	"--tile-icon-alert-fg",
+	"--tile-badge-fg",
+	"--chip-alert-bg",
+	"--chip-alert-fg",
+	"--banner-bg",
+	"--banner-fg",
+	"--button-danger-fg",
+	"--field-error",
+	"--rest-alarm-bg",
+	"--rest-alarm-fg",
+	"--rest-night-alarm",
+	...Object.keys(rustigExpressive.system).filter((name) => name.startsWith("layer-")).map((name) => `--${name}`),
+	"--target-min",
+	"--hold-step",
+	"--space-8",
+	"--nav-bar-height",
+	"--dimmer-height",
+	"--dimmer-grow",
+	"--hero-wave-length",
+	"--hero-wave-amplitude",
+	"--hero-wave-gap",
+	"--hero-wave-height",
+	"--banner-wave-width",
+	"--banner-wave-height",
+	"--banner-wave-length",
+	"--banner-wave-amplitude",
+	"--rest-night-shift-x",
+	"--rest-night-shift-y",
+	"--motion-drift",
+	"--ramp-hue",
+	"--ramp-temperature",
+	"--rest-warn-bg",
+	"--rest-warn-fg",
+	"--tile-warn-bg",
+	"--tile-warn-fg",
+	"--tile-icon-warn-bg",
+	"--tile-icon-warn-fg",
+	"--tile-cell-warn-bg",
+	"--tile-cell-warn-fg",
+	"--tank-warn-fill",
+	"--tank-warn-track",
+	"--tank-alert-fill",
+	"--tank-alert-track"
+]);
+/** The colour roles that always stay the dashboard's. */
+var DASHBOARD_ROLES = /* @__PURE__ */ new Set([
+	"--c-error",
+	"--c-on-error",
+	"--c-error-container",
+	"--c-on-error-container",
+	...WARN_ROLES.map((role) => `--c-${role}`)
+]);
+// src/theme/knobs.ts
+/** The shape scale per roundness; `round` is Rustig's own. */
+var SHAPES = {
+	"square": {
+		"shape-xs": "2px",
+		"shape-sm": "2px",
+		"shape-md": "4px",
+		"shape-lg": "4px",
+		"shape-xl": "6px",
+		"shape-2xl": "8px",
+		"shape-full": "8px"
+	},
+	"slight": {
+		"shape-xs": "2px",
+		"shape-sm": "4px",
+		"shape-md": "8px",
+		"shape-lg": "10px",
+		"shape-xl": "12px",
+		"shape-2xl": "16px",
+		"shape-full": "999px"
+	},
+	"round": {
+		"shape-xs": "4px",
+		"shape-sm": "8px",
+		"shape-md": "12px",
+		"shape-lg": "16px",
+		"shape-xl": "20px",
+		"shape-2xl": "28px",
+		"shape-full": "999px"
+	},
+	"very-round": {
+		"shape-xs": "6px",
+		"shape-sm": "12px",
+		"shape-md": "16px",
+		"shape-lg": "24px",
+		"shape-xl": "28px",
+		"shape-2xl": "36px",
+		"shape-full": "999px"
+	}
+};
+var LETTERS = {
+	sans: "\"Google Sans Flex Variable\", \"Google Sans Flex\", system-ui, \"Segoe UI\", sans-serif",
+	system: "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+	serif: "Georgia, \"Iowan Old Style\", \"Times New Roman\", serif"
+};
+var SCHEMES = {
+	grey: "monochrome",
+	soft: "neutral",
+	normal: "tonalSpot",
+	vivid: "vibrant"
+};
+var CONTRASTS = {
+	normal: 0,
+	high: .5,
+	highest: 1
+};
+var SEE_THROUGH = {
+	"section-bg": "color-mix(in srgb, var(--c-surface) 46%, transparent)",
+	"section-hero-bg": "color-mix(in srgb, var(--c-primary-container) 70%, transparent)",
+	"tile-bg": "color-mix(in srgb, var(--c-surface-container-high) 42%, transparent)",
+	"tile-icon-bg": "color-mix(in srgb, var(--c-surface) 72%, transparent)",
+	"tile-cell-bg": "color-mix(in srgb, var(--c-surface) 60%, transparent)",
+	"chip-bg": "color-mix(in srgb, var(--c-surface) 66%, transparent)"
+};
+var OUTLINED = {
+	"section-outline": "var(--c-on-surface)",
+	"section-outline-width": "2px",
+	"tile-outline": "var(--c-on-surface)",
+	"tile-outline-width": "2px"
+};
+var GRADIENT = "linear-gradient(160deg, var(--c-primary-container), var(--c-tertiary-container) 55%, var(--c-secondary-container))";
+/**
+* What the knobs change in layer 2: shape, letter and weight. Only what differs from Rustig, so that Rustig's own knobs
+* give exactly Rustig's tokens.
+*/
+function knobSystem(knobs) {
+	const values = {};
+	if (knobs.roundness !== RUSTIG_KNOBS.roundness) Object.assign(values, SHAPES[knobs.roundness]);
+	if (knobs.letter !== RUSTIG_KNOBS.letter) values["font-family"] = LETTERS[knobs.letter];
+	if (knobs.weight !== RUSTIG_KNOBS.weight) {
+		values["weight-strong"] = String(knobs.weight);
+		values["weight-medium"] = String(knobs.weight - 100);
+	}
+	return values;
+}
+/** What the knobs change in layer 3: the surfaces, the page behind them, and the radius of a pressed tile with the shapes. */
+function knobComponents(knobs) {
+	const values = {};
+	if (knobs.roundness !== RUSTIG_KNOBS.roundness) values["tile-radius-pressed"] = "var(--shape-lg)";
+	if (knobs.surfaces === "see-through") Object.assign(values, SEE_THROUGH);
+	if (knobs.surfaces === "outlined") Object.assign(values, OUTLINED);
+	if (knobs.background === "gradient") values["page-bg"] = GRADIENT;
+	return values;
+}
+// src/theme/leeg.ts
+/**
+* The empty base: no Material. Plain colours of its own (white and grey with black text and one accent; nearly black
+* with white text in the dark), square corners, the system letter, no motion and a straight line in the hero.
+* A base colour of the device, the house or a section sets only the accent; the texts on it are black or white.
+*/
+var SYSTEM_LETTER = "system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif";
+/** The accent when nobody chose a colour. */
+var ACCENT = {
+	light: "#1d4ed8",
+	dark: "#7aa2ff"
+};
+var NEUTRAL = {
+	light: {
+		"secondary": "#4b5563",
+		"on-secondary": "#ffffff",
+		"secondary-container": "#e5e7eb",
+		"on-secondary-container": "#111827",
+		"surface": "#ffffff",
+		"surface-dim": "#e5e7eb",
+		"surface-bright": "#ffffff",
+		"surface-container-lowest": "#ffffff",
+		"surface-container-low": "#f9fafb",
+		"surface-container": "#f3f4f6",
+		"surface-container-high": "#eceef1",
+		"surface-container-highest": "#e5e7eb",
+		"on-surface": "#111111",
+		"on-surface-variant": "#374151",
+		"outline": "#6b7280",
+		"outline-variant": "#d1d5db",
+		"inverse-surface": "#111111",
+		"inverse-on-surface": "#ffffff",
+		"scrim": "#000000",
+		"shadow": "#000000"
+	},
+	dark: {
+		"secondary": "#9ca3af",
+		"on-secondary": "#111111",
+		"secondary-container": "#2a2d33",
+		"on-secondary-container": "#e5e7eb",
+		"surface": "#0d0d0f",
+		"surface-dim": "#0d0d0f",
+		"surface-bright": "#26282c",
+		"surface-container-lowest": "#08080a",
+		"surface-container-low": "#131417",
+		"surface-container": "#17181b",
+		"surface-container-high": "#1f2024",
+		"surface-container-highest": "#2a2b30",
+		"on-surface": "#f5f5f5",
+		"on-surface-variant": "#b4b8bf",
+		"outline": "#8b9099",
+		"outline-variant": "#3a3d44",
+		"inverse-surface": "#f5f5f5",
+		"inverse-on-surface": "#111111",
+		"scrim": "#000000",
+		"shadow": "#000000"
+	}
+};
+/** How much of the accent a container has over the surface. */
+var CONTAINER_SHARE = {
+	light: .18,
+	dark: .4
+};
+var rgb = (value) => ({
+	r: parseInt(value.slice(1, 3), 16) / 255,
+	g: parseInt(value.slice(3, 5), 16) / 255,
+	b: parseInt(value.slice(5, 7), 16) / 255,
+	a: 1
+});
+var hexOf = ({ r, g, b }) => `#${[
+	r,
+	g,
+	b
+].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("")}`;
+var mixed = (a, b, share) => {
+	const [x, y] = [rgb(a), rgb(b)];
+	return hexOf({
+		r: x.r * share + y.r * (1 - share),
+		g: x.g * share + y.g * (1 - share),
+		b: x.b * share + y.b * (1 - share),
+		a: 1
+	});
+};
+/** Black or white, whichever stands out more. */
+var textOn = (ground) => contrastOf(rgb("#111111"), rgb(ground)) >= contrastOf(rgb("#ffffff"), rgb(ground)) ? "#111111" : "#ffffff";
+/** With room to spare: a mark in a chart lies on a faint band of its own as well. */
+var stands = (mark, ground) => contrastOf(rgb(mark), rgb(ground)) >= 3.5;
+/** The colours of the empty base for light or dark, with the accent chosen (null: its own blue). */
+function leegColours(mode, chosen) {
+	const accent = (chosen ?? ACCENT[mode]).toLowerCase();
+	const neutral = NEUTRAL[mode];
+	const container = mixed(accent, neutral["surface"], CONTAINER_SHARE[mode]);
+	const onContainer = textOn(container);
+	const roles = {
+		...neutral,
+		"primary": accent,
+		"on-primary": textOn(accent),
+		"primary-container": container,
+		"on-primary-container": onContainer,
+		"tertiary": accent,
+		"on-tertiary": textOn(accent),
+		"tertiary-container": container,
+		"on-tertiary-container": onContainer,
+		"inverse-primary": mixed(accent, neutral["inverse-surface"], .5)
+	};
+	const onContainerMark = stands(accent, container) ? "var(--c-primary)" : "var(--c-on-primary-container)";
+	const onRowMark = stands(accent, neutral["surface-container-high"]) && stands(accent, neutral["surface"]) ? "var(--c-primary)" : "var(--c-on-surface)";
+	return {
+		roles: Object.fromEntries(Object.entries(roles).map(([role, value]) => [`--c-${role}`, value])),
+		marks: {
+			"--tile-on-slider-fill": onContainerMark,
+			"--hero-wave-fg": onContainerMark,
+			"--hero-chart-line": onContainerMark,
+			"--chart-line": onRowMark,
+			"--chart-band-on": onRowMark
+		}
+	};
+}
+/** A base colour that is Rustig's own is no choice: the empty base keeps its own accent then. */
+var chosenAccent = (seed) => seed.toLowerCase() === rustigExpressive.color.defaultSeed ? null : seed;
+/** What the empty base sets in layer 2: square corners, the system letter, no motion. */
+var LEEG_SYSTEM = Object.freeze({
+	"shape-xs": "0px",
+	"shape-sm": "0px",
+	"shape-md": "0px",
+	"shape-lg": "0px",
+	"shape-xl": "0px",
+	"shape-2xl": "0px",
+	"shape-circle": "inset(0)",
+	"shape-cookie": "inset(0)",
+	"shape-clover": "inset(0)",
+	"shape-flower": "inset(0)",
+	"font-family": SYSTEM_LETTER,
+	"motion-spatial": "0ms",
+	"motion-effects": "0ms",
+	"duration-spatial": "0ms",
+	"motion-arrive": "0ms",
+	"motion-wave": "0s",
+	"motion-banner-wave": "0s",
+	"press-scale": "1"
+});
+/** What the empty base sets in layer 3: a straight line in the hero and square pressed tiles. */
+var LEEG_COMPONENTS = Object.freeze({
+	"hero-wave-scale": "0",
+	"tile-radius-pressed": "var(--shape-lg)",
+	"flow-press-scale": "1",
+	"drag-lift-scale": "1"
+});
 // src/theme/values/kinds.ts
 /** The colour roles a theme may set and refer to: all but the error roles, which stay the dashboard's. */
 var SETTABLE_ROLES = Object.freeze([...COLOR_ROLES, ...EXTRA_ROLES].filter((role) => !/(^|-)error/.test(role)));
@@ -7940,20 +8277,34 @@ var PART_NAMES = Object.freeze([
 	"chart",
 	"chart-line",
 	"chart-area",
+	"mood",
+	"person",
+	"variable",
+	"timeline-item",
+	"chart-strip",
 	"rest",
 	"rest-clock",
 	"rest-date",
-	"rest-stat"
+	"rest-weather",
+	"rest-stat",
+	"kiosk-lock",
+	"wall-message",
+	"camera",
+	"camera-badge",
+	"camera-meta"
 ]);
 var STATE_NAMES = Object.freeze([
 	"on",
 	"off",
 	"alert",
+	"warn",
 	"unavailable",
 	"wide",
 	"active",
 	"own-colour",
-	"night"
+	"night",
+	"frameless",
+	"panel"
 ]);
 /** The parts that hold other parts: no letter sizes and no decoration with ::before/::after, which would add up over or push away what they hold. */
 var CONTAINER_PARTS = Object.freeze([
@@ -7966,7 +8317,8 @@ var CONTAINER_PARTS = Object.freeze([
 	"tile",
 	"slider",
 	"chart",
-	"rest"
+	"rest",
+	"camera"
 ]);
 /** The parts a picture (`url(data:…)`) may lie on: large surfaces, never a tile, so a picture cannot pass for a state. */
 var PICTURE_PARTS = Object.freeze([
@@ -9579,7 +9931,7 @@ function styleOf(file) {
 	if (file.base === "leeg") return {
 		base: "leeg",
 		knobs: { ...RUSTIG_KNOBS },
-		scheme: SCHEMES$1.normal,
+		scheme: SCHEMES.normal,
 		contrast: CONTRASTS.normal,
 		system: { ...LEEG_SYSTEM },
 		components: { ...LEEG_COMPONENTS },
@@ -9593,7 +9945,7 @@ function styleOf(file) {
 	return {
 		base: file.base,
 		knobs,
-		scheme: SCHEMES$1[knobs.strength],
+		scheme: SCHEMES[knobs.strength],
 		contrast: CONTRASTS[knobs.contrast],
 		system: knobSystem(knobs),
 		components: {
@@ -9614,6 +9966,7 @@ function computeLook(style, settings, systemPrefersDark) {
 		...leeg ? leeg.roles : colorTokens(seed, mode, style.contrast, style.scheme),
 		...own.roles,
 		...dangerRoles(seed, mode, style.contrast),
+		...warnRoles(seed, mode, style.contrast),
 		...SHAPE_TOKENS,
 		...withDashes({
 			...rustigExpressive.system,
@@ -9653,7 +10006,7 @@ function poorPlaces(file, seed) {
 }
 // theme-gallery-src/check.ts
 /** The version of the app this check was built from: what it writes into a theme, and the newest it knows. */
-var CHECK_VERSION = "1.3.0";
+var CHECK_VERSION = "1.8.1";
 /** The colour the findings are given in: that of the app before anyone chose one. */
 var REPORT_SEED = rustigExpressive.color.defaultSeed;
 /** The colours a viewer may have: a theme that takes the viewer's colour is checked in each. */
@@ -9661,6 +10014,7 @@ var CHECK_SEEDS = Object.freeze([.../* @__PURE__ */ new Set([REPORT_SEED, ...rus
 var NAME_LENGTH = 40;
 var DESCRIPTION_LENGTH = 300;
 var GALLERY_URL = "https://github.com/DIMENTS/expressive-home-themes";
+var GALLERY_SITE_URL = "https://diments.github.io/expressive-home-themes/";
 var APP_URL = "https://github.com/DIMENTS/expressive-home";
 var FORM_URL = `${GALLERY_URL}/issues/new?template=theme.yml`;
 /** The labels of the form, as GitHub writes them above each answer. */
@@ -9909,6 +10263,8 @@ var FRONT = {
 		other: "[Nederlands](README.nl.md)",
 		title: "Expressive Home themes",
 		lead: [
+			`Browse visually on the [theme gallery website](${GALLERY_SITE_URL}).`,
+			"",
 			`Themes for [Expressive Home](${APP_URL}), the dashboard for Homey Pro, made by people who use it. Every theme here was checked with the app’s own code before it was added.`,
 			"",
 			"**To use one:** open the theme, copy its share code, and in Expressive Home open Theme → Theme from someone else and paste it. Own CSS from someone else only works in full once you allow it on your device.",
@@ -9926,6 +10282,8 @@ var FRONT = {
 		other: "[English](README.md)",
 		title: "Thema’s voor Expressive Home",
 		lead: [
+			`Rustig rondkijken en kopiëren kan op de [website van de themagalerij](${GALLERY_SITE_URL}).`,
+			"",
 			`Thema’s voor [Expressive Home](${APP_URL}), het dashboard voor Homey Pro, gemaakt door wie het gebruikt. Elk thema hier is nagekeken met de code van het appje zelf voordat het werd toegevoegd.`,
 			"",
 			"**Gebruiken:** open het thema, kopieer de deelcode, en open in Expressive Home Thema → Thema van een ander en plak hem. Eigen CSS van een ander werkt pas helemaal als je het op je eigen apparaat toestaat.",
@@ -9988,4 +10346,44 @@ function recheck(text) {
 	if (fakesAlarm(file) || toShareCode(file).length > 6e4) return null;
 	return file;
 }
-export { APP_URL, CHECK_SEEDS, CHECK_VERSION, DESCRIPTION_LENGTH, FIELDS, GALLERY_URL, NAME_LENGTH, REASONS, REPORT_SEED, checkSubmission, cleanText, codeOf, commentText, fakesAlarm, folderName, frontPage, parseIssueBody, recheck, themeJson, themePage };
+var SWATCH_KEYS = [
+	"--page-bg",
+	"--section-bg",
+	"--tile-bg",
+	"--tile-on-bg",
+	"--hero-wave-fg"
+];
+var toHex = (value, tokens) => {
+	const c = coloursOf(value, tokens)?.[0];
+	if (!c) return "#000000";
+	const ch = (n) => Math.max(0, Math.min(255, Math.round(n * 255))).toString(16).padStart(2, "0");
+	return `#${ch(c.r)}${ch(c.g)}${ch(c.b)}`;
+};
+/** Builds a public catalog record for the static theme gallery website from a verified theme file. */
+function catalogEntry({ folder, file, date, description, hasAllowed }) {
+	const report = reportOf(file, 0);
+	const seed = shownSeed(file, REPORT_SEED) ?? REPORT_SEED;
+	const swatchOf = (mode) => {
+		const tokens = tokensOf(file, seed, mode);
+		return SWATCH_KEYS.map((key) => toHex(tokens[key] ?? "", tokens));
+	};
+	return {
+		folder,
+		name: file.name,
+		maker: file.maker,
+		date,
+		description,
+		code: toShareCode(file),
+		minimumApp: report.minimumApp,
+		hasCss: report.css !== null,
+		hasAllowed,
+		userSeed: file.userSeed,
+		seed: file.seed,
+		report,
+		swatches: {
+			light: swatchOf("light"),
+			dark: swatchOf("dark")
+		}
+	};
+}
+export { APP_URL, CHECK_SEEDS, CHECK_VERSION, DESCRIPTION_LENGTH, FIELDS, GALLERY_SITE_URL, GALLERY_URL, NAME_LENGTH, REASONS, REPORT_SEED, catalogEntry, checkSubmission, cleanText, codeOf, commentText, fakesAlarm, folderName, frontPage, parseIssueBody, recheck, themeJson, themePage };

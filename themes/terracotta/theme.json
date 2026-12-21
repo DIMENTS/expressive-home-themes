@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "t-terracotta000001",
+  "name": "Terracotta",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#9c5338",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "round",
+    "strength": "soft"
+  },
+  "app": "1.8.1",
+  "values": {
+    "light": {
+      "page-bg": "#f5ece1",
+      "page-fg": "#2f1f18",
+      "section-bg": "#fcf7f0",
+      "section-fg": "#2f1f18",
+      "tile-bg": "#e8d7c3",
+      "tile-fg": "#2f1f18",
+      "tile-state-fg": "#473026",
+      "tile-on-bg": "#e2bf9f",
+      "tile-on-fg": "#3b2013",
+      "tile-icon-on-bg": "#8a4a2c",
+      "tile-icon-on-fg": "#fff7f1",
+      "tile-on-slider-fill": "#8a4a2c",
+      "tile-on-slider-track": "#c9ab95",
+      "section-hero-bg": "#ebd1be",
+      "section-hero-fg": "#3b2013",
+      "hero-wave-fg": "#8a4a2c",
+      "hero-chart-line": "#8a4a2c",
+      "hero-stat-bg": "#debea7"
+    },
+    "dark": {
+      "page-bg": "#1a120e",
+      "page-fg": "#f3e6db",
+      "section-bg": "#241914",
+      "section-fg": "#f3e6db",
+      "tile-bg": "#2e201a",
+      "tile-fg": "#f3e6db",
+      "tile-state-fg": "#dfc7b6",
+      "tile-on-bg": "#543120",
+      "tile-on-fg": "#fce6d6",
+      "tile-icon-on-bg": "#e09a72",
+      "tile-icon-on-fg": "#2c1409",
+      "tile-on-slider-fill": "#e09a72",
+      "tile-on-slider-track": "#6d4633",
+      "section-hero-bg": "#3b2419",
+      "section-hero-fg": "#fce6d6",
+      "hero-wave-fg": "#e09a72",
+      "hero-chart-line": "#e09a72",
+      "hero-stat-bg": "#472c1f"
+    }
+  }
+}

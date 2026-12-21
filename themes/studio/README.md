@@ -1,0 +1,28 @@
+# Studio
+
+![Studio, light](light.png) ![Studio, dark](dark.png)
+
+**Made by / Gemaakt door** [DIMENTS](https://github.com/DIMENTS) · **Needs / Nodig** Expressive Home 1.3.0 or newer / of nieuwer · **Added / Toegevoegd** 2026-12-18
+
+> Warm grey, matte black and signal orange inspired by classic hardware. Warm lichtgrijs, matzwart en signaaloranje, strak industrieel ontwerp.
+
+## Share code / Deelcode
+
+Copy the code. In Expressive Home, open Theme → Theme from someone else, and paste it. / Kopieer de code. Open in Expressive Home Thema → Thema van een ander, en plak hem.
+
+```text
+EH2.eyJmb3JtYXQiOjIsImlkIjoidC1zdHVkaW8wMDAwMDAwMDAxIiwibmFtZSI6IlN0dWRpbyIsIm1ha2VyIjoiRElNRU5UUyIsImJhc2UiOiJydXN0aWciLCJzZWVkIjoiI2Q5NTgxYSIsInVzZXJTZWVkIjpmYWxzZSwia25vYnMiOnsicm91bmRuZXNzIjoic2xpZ2h0Iiwic3RyZW5ndGgiOiJncmV5Iiwid2VpZ2h0Ijo3MDB9LCJhcHAiOiIxLjguMSIsInZhbHVlcyI6eyJsaWdodCI6eyJwYWdlLWJnIjoiI2U4ZTVkZiIsInBhZ2UtZmciOiIjMWExOTE3Iiwic2VjdGlvbi1iZyI6IiNmNWYzZWYiLCJzZWN0aW9uLWZnIjoiIzFhMTkxNyIsInNlY3Rpb24tb3V0bGluZSI6IiNkMWNjYzMiLCJzZWN0aW9uLW91dGxpbmUtd2lkdGgiOiIxcHgiLCJ0aWxlLWJnIjoiI2ViZThlMiIsInRpbGUtZmciOiIjMWExOTE3IiwidGlsZS1zdGF0ZS1mZyI6IiMzODM2MzEiLCJ0aWxlLW9uLWJnIjoiIzFhMTkxNyIsInRpbGUtb24tZmciOiIjZjhmNmYyIiwidGlsZS1pY29uLW9uLWJnIjoiI2Q5NTgxYSIsInRpbGUtaWNvbi1vbi1mZyI6IiMxYTEyMGQiLCJ0aWxlLW9uLXNsaWRlci1maWxsIjoiI2U4NmIyYyIsInRpbGUtb24tc2xpZGVyLXRyYWNrIjoiIzQyM2YzYSIsInNlY3Rpb24taGVyby1iZyI6IiMxYTE5MTciLCJzZWN0aW9uLWhlcm8tZmciOiIjZjVmM2VmIiwiaGVyby13YXZlLWZnIjoiI2ZmOGM0YyIsImhlcm8tY2hhcnQtbGluZSI6IiNmZjhjNGMiLCJoZXJvLXN0YXQtYmciOiIjMmEyODI1In0sImRhcmsiOnsicGFnZS1iZyI6IiMxNDEzMTIiLCJwYWdlLWZnIjoiI2VjZTllMyIsInNlY3Rpb24tYmciOiIjMWUxZDFiIiwic2VjdGlvbi1mZyI6IiNlY2U5ZTMiLCJzZWN0aW9uLW91dGxpbmUiOiIjMzMzMTJkIiwic2VjdGlvbi1vdXRsaW5lLXdpZHRoIjoiMXB4IiwidGlsZS1iZyI6IiMyNjI1MjIiLCJ0aWxlLWZnIjoiI2VjZTllMyIsInRpbGUtc3RhdGUtZmciOiIjY2ZjYWMwIiwidGlsZS1vbi1iZyI6IiNlY2U5ZTMiLCJ0aWxlLW9uLWZnIjoiIzE0MTMxMiIsInRpbGUtaWNvbi1vbi1iZyI6IiNkOTU4MWEiLCJ0aWxlLWljb24tb24tZmciOiIjZmZmZmZmIiwidGlsZS1vbi1zbGlkZXItZmlsbCI6IiNjOTRlMTQiLCJ0aWxlLW9uLXNsaWRlci10cmFjayI6IiNjYmM2YmMiLCJzZWN0aW9uLWhlcm8tYmciOiIjMjYyNTIyIiwic2VjdGlvbi1oZXJvLWZnIjoiI2VjZTllMyIsImhlcm8td2F2ZS1mZyI6IiNmZjhjNGMiLCJoZXJvLWNoYXJ0LWxpbmUiOiIjZmY4YzRjIiwiaGVyby1zdGF0LWJnIjoiIzMyMzAyYyJ9fSwiY3NzIjp7InZlcnNpb24iOjEsInRleHQiOiIvKiBTdHVkaW86IGluZHVzdHJpYWwgZ3JpZCwgY3Jpc3AgdHlwb2dyYXBoeSBhbmQgdGFjdGlsZSBkaXZpZGVycyAqL1xuOjpwYXJ0KHNlY3Rpb24pIHsgYm9yZGVyLXJhZGl1czogNnB4OyB9XG46OnBhcnQoc2VjdGlvbi10aXRsZSkgeyBsZXR0ZXItc3BhY2luZzogMC42cHg7IHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7IH1cbjo6cGFydCh0aWxlKSB7IGJvcmRlci1yYWRpdXM6IDZweDsgfVxuOjpwYXJ0KGhlcm8tc3RhdCkgeyBib3JkZXItcmFkaXVzOiA0cHg7IH1cbjo6cGFydChncmVldGluZykgeyBsZXR0ZXItc3BhY2luZzogLTAuNnB4OyB9XG4vKiBzdWJ0bGUgYmV2ZWwgd29ya3Mgb25jZSBFdmVyeXRoaW5nIGlzIGFsbG93ZWQgKi9cbjo6cGFydCh0aWxlKSB7IGJveC1zaGFkb3c6IGluc2V0IDAgMXB4IDAgcmdiYSgyNTUsMjU1LDI1NSwwLjIyKTsgfSJ9fQ.1w4dmbn
+```
+
+Or download [theme.json](theme.json) and choose it there as a file. / Of download [theme.json](theme.json) en kies het daar als bestand.
+
+## What the check found / Wat de controle vond
+
+- 45 values of its own; 0 left out. / 45 eigen waarden; 0 weggelaten.
+- Easy to read everywhere. / Overal goed leesbaar.
+- Own CSS: 8 lines. / Eigen CSS: 8 regels.
+  - Line 8 works only once someone allows everything on their device. / Regel 8 werkt pas na Alles toestaan op het eigen apparaat.
+
+After Allow everything / Na Alles toestaan:
+
+![Studio, after allowing everything](allowed.png)

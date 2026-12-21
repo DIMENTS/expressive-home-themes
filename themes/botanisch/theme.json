@@ -1,0 +1,56 @@
+{
+  "format": 2,
+  "id": "t-botanisch0000001",
+  "name": "Botanisch",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#245940",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "very-round",
+    "strength": "normal"
+  },
+  "app": "1.8.1",
+  "values": {
+    "light": {
+      "page-bg": "#eff2ec",
+      "page-fg": "#1a281f",
+      "section-bg": "#fafbf8",
+      "section-fg": "#1a281f",
+      "tile-bg": "#e3e9de",
+      "tile-fg": "#1a281f",
+      "tile-state-fg": "#2f4034",
+      "tile-on-bg": "#22543d",
+      "tile-on-fg": "#f6f4ec",
+      "tile-icon-on-bg": "#d9b65f",
+      "tile-icon-on-fg": "#1b2814",
+      "tile-on-slider-fill": "#d9b65f",
+      "tile-on-slider-track": "#3d6d55",
+      "section-hero-bg": "#1f4d38",
+      "section-hero-fg": "#f6f4ec",
+      "hero-wave-fg": "#e6c675",
+      "hero-chart-line": "#e6c675",
+      "hero-stat-bg": "#2b5e46"
+    },
+    "dark": {
+      "page-bg": "#0f1712",
+      "page-fg": "#e9ede3",
+      "section-bg": "#16221b",
+      "section-fg": "#e9ede3",
+      "tile-bg": "#1f2f25",
+      "tile-fg": "#e9ede3",
+      "tile-state-fg": "#c6d6cb",
+      "tile-on-bg": "#295741",
+      "tile-on-fg": "#eff5e8",
+      "tile-icon-on-bg": "#e6c675",
+      "tile-icon-on-fg": "#1a230e",
+      "tile-on-slider-fill": "#e6c675",
+      "tile-on-slider-track": "#466f59",
+      "section-hero-bg": "#1c3d2d",
+      "section-hero-fg": "#eef4e6",
+      "hero-wave-fg": "#e6c675",
+      "hero-chart-line": "#e6c675",
+      "hero-stat-bg": "#274f3b"
+    }
+  }
+}

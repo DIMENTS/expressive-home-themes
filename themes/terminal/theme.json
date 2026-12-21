@@ -10,7 +10,7 @@
     "roundness": "square",
     "letter": "system"
   },
-  "app": "1.3.0",
+  "app": "1.8.1",
   "values": {
     "both": {
       "page-bg": "#04110a",

@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "id": "t-noords0000000001",
+  "name": "Noords",
+  "maker": "DIMENTS",
+  "base": "rustig",
+  "seed": "#47647a",
+  "userSeed": false,
+  "knobs": {
+    "roundness": "round",
+    "strength": "soft",
+    "weight": 500
+  },
+  "app": "1.8.1",
+  "values": {
+    "light": {
+      "page-bg": "#eef2f5",
+      "page-fg": "#1c2833",
+      "section-bg": "#f9fbfc",
+      "section-fg": "#1c2833",
+      "tile-bg": "#e5ebf0",
+      "tile-fg": "#1c2833",
+      "tile-state-fg": "#334452",
+      "tile-on-bg": "#d6e4ee",
+      "tile-on-fg": "#162a3a",
+      "tile-icon-on-bg": "#3b5c76",
+      "tile-icon-on-fg": "#f5f9fc",
+      "tile-on-slider-fill": "#3b5c76",
+      "tile-on-slider-track": "#b4c8d8",
+      "section-hero-bg": "#dce6ee",
+      "section-hero-fg": "#162a3a",
+      "hero-wave-fg": "#3b5c76",
+      "hero-chart-line": "#3b5c76",
+      "hero-stat-bg": "#ccd9e3"
+    },
+    "dark": {
+      "page-bg": "#11161b",
+      "page-fg": "#e2e9ef",
+      "section-bg": "#182028",
+      "section-fg": "#e2e9ef",
+      "tile-bg": "#202a34",
+      "tile-fg": "#e2e9ef",
+      "tile-state-fg": "#c4d4e0",
+      "tile-on-bg": "#283c4e",
+      "tile-on-fg": "#d9ecfa",
+      "tile-icon-on-bg": "#8eb5d4",
+      "tile-icon-on-fg": "#10202e",
+      "tile-on-slider-fill": "#8eb5d4",
+      "tile-on-slider-track": "#3e5568",
+      "section-hero-bg": "#1e2d3b",
+      "section-hero-fg": "#d9ecfa",
+      "hero-wave-fg": "#8eb5d4",
+      "hero-chart-line": "#8eb5d4",
+      "hero-stat-bg": "#27394a"
+    }
+  }
+}
