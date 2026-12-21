@@ -39,7 +39,7 @@ jobs:
 
   write:
     needs: check
-    if: !cancelled() && contains(github.event.issue.labels.*.name, 'theme-submission') && github.event.issue.state == 'open'
+    if: ${{ !cancelled() && contains(github.event.issue.labels.*.name, 'theme-submission') && github.event.issue.state == 'open' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
