@@ -1,0 +1,32 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "room-card",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "One room: its values, the last day, the weather and a photo. Eén kamer: de waarden, de laatste dag, het weer en een foto.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 2,
+  "size": 14001,
+  "sum": "6v8304",
+  "lines": 210,
+  "flags": [],
+  "notes": [
+    {
+      "id": "ticks",
+      "ms": null
+    }
+  ],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}

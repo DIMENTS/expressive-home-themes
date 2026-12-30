@@ -5,13 +5,13 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkSubmission, themeJson, themePage } from '../check/check.mjs';
+import { checkSubmission, needsAllowed, themeJson, themePage } from '../check/check.mjs';
 
 /** The form of an event, as plain values; what is not there is empty. */
 export function issueOf(eventPath) {
   const event = JSON.parse(readFileSync(eventPath, 'utf8'));
   const issue = event?.issue ?? {};
-  return { number: issue.number, body: typeof issue.body === 'string' ? issue.body : '', login: typeof issue.user?.login === 'string' ? issue.user.login : '' };
+  return { number: issue.number, body: typeof issue.body === 'string' ? issue.body : '', login: typeof issue.user?.login === 'string' ? issue.user.login : '', account: issue.user?.id };
 }
 
 /** Today, as the pages write it. */
@@ -25,13 +25,15 @@ export async function checkIssue({ eventPath, outDir, previewDir, render, date =
     return outcome;
   };
   if (!result.ok) return done({ ok: false, reason: result.reason });
-  const allowed = result.report.css !== null && result.report.css.notYet.length > 0;
-  const pictures = await render({ file: result.file, previewDir, outDir, allowed });
+  const allowed = needsAllowed(result.report);
+  // all that came along with the theme, as it is stored
+  const stored = themeJson(result.pack);
+  const pictures = await render({ file: JSON.parse(stored), previewDir, outDir, allowed });
   if (!pictures.ok) {
     for (const name of ['light.png', 'dark.png', 'allowed.png']) rmSync(join(outDir, name), { force: true });
-    return done({ ok: false, reason: 'no-pictures' });
+    return done({ ok: false, reason: pictures.reason });
   }
-  writeFileSync(join(outDir, 'theme.json'), themeJson(result.file));
+  writeFileSync(join(outDir, 'theme.json'), stored);
   writeFileSync(join(outDir, 'README.md'), themePage({ ...result, date, allowed }));
   return done({ ok: true, folder: result.folder, allowed });
 }

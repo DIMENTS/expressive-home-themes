@@ -23,6 +23,6 @@ Or download [theme.json](theme.json) and choose it there as a file. / Of downloa
 - Own CSS: 8 lines. / Eigen CSS: 8 regels.
   - Line 8 works only once someone allows everything on their device. / Regel 8 werkt pas na Alles toestaan op het eigen apparaat.
 
-After Allow everything / Na Alles toestaan:
+Once allowed / Na toestaan:
 
-![Blauwdruk, after allowing everything](allowed.png)
+![Blauwdruk, once allowed](allowed.png)

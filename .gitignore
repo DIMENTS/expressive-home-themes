@@ -1,4 +1,4 @@
-node_modules/
-out/
-incoming/
-dist-site/
+/node_modules/
+/out/
+/incoming/
+/dist-site/

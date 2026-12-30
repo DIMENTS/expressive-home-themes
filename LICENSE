@@ -1,6 +1,9 @@
 The themes in themes/ are shared by their makers under the Creative Commons Attribution 4.0 International license
-(CC BY 4.0), whose text follows. The scripts, the check in check/ and the preview in preview/ are part of Expressive
-Home (https://github.com/DIMENTS/expressive-home) and come under its license, the GNU GPL version 3.
+(CC BY 4.0), whose text follows. The widgets in widgets/ are shared by their makers under the MIT licence, whose text is
+in widgets/LICENSE. The scripts, the check in check/ and the preview in preview/ are part of Expressive Home
+(https://github.com/DIMENTS/expressive-home) and come under its license, the GNU GPL version 3. The fonts and the icons in
+the preview were made by others: each comes under a license of its own, and preview/licences.txt has the whole text of all
+of them.
 
 Creative Commons Attribution 4.0 International
 

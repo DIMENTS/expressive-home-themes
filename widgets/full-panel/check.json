@@ -1,0 +1,27 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "full-panel",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "The time and up to four rooms, for a whole dashboard. De tijd en hooguit vier kamers, voor een heel dashboard.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 2,
+  "size": 9290,
+  "sum": "12760xk",
+  "lines": 136,
+  "flags": [],
+  "notes": [],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}

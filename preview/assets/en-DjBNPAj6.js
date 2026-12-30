@@ -1,0 +1,1 @@
+export{t as en}from"./english-4-_8CUsJ.js";

@@ -8,7 +8,11 @@ body:
       value: |
         In Expressive Home, open **Theme**, choose your theme and use **Send in to the gallery**: the name and the code are then filled in for you. A check looks the theme over with the app's own code and makes the previews; the owner of the gallery decides.
 
+        Templates for tiles, own CSS, icons and colours that follow the home can come along. Photos and fonts of your own cannot: share such a theme as a file.
+
         Open in Expressive Home **Thema**, kies je thema en gebruik **Insturen bij de galerij**: de naam en de code staan er dan al. Een controle kijkt het thema na met de code van het appje zelf en maakt de voorbeelden; de eigenaar van de galerij beslist.
+
+        Sjablonen voor tegels, eigen CSS, iconen en kleuren die het huis volgen kunnen mee. Eigen foto’s en lettertypen niet: deel zo’n thema als bestand.
   - type: input
     id: name
     attributes:
@@ -34,7 +38,7 @@ body:
     id: license
     attributes:
       label: License
-      description: Themes in the gallery are shared under CC BY 4.0. / Thema's in de galerij worden gedeeld onder CC BY 4.0.
+      description: Themes in the gallery are shared under CC BY 4.0. / Thema’s in de galerij worden gedeeld onder CC BY 4.0.
       options:
         - label: I made this theme and share it under CC BY 4.0. / Ik heb dit thema gemaakt en deel het onder CC BY 4.0.
           required: true

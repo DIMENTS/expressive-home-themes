@@ -1,0 +1,37 @@
+name: Send in a widget
+description: Share a widget of Expressive Home in the gallery. / Deel een widget van Expressive Home in de galerij.
+title: "Widget"
+labels: ["widget-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In Expressive Home, open your widget in the **Workbench** and use **Submit**: the code is then copied and this form opens. A check reads the code with the app's own code, says what stands out in it and runs the widget once on an example house, without a network; the owner of the gallery decides, for each widget.
+
+        To replace a widget of yours in the gallery, send in the new version with the same id and a higher version number.
+
+        Open in Expressive Home je widget in de **Werkbank** en gebruik **Insturen**: de code is dan gekopieerd en dit formulier gaat open. Een controle leest de code met de code van het appje zelf, zegt wat eraan opvalt en draait de widget één keer op een voorbeeldhuis, zonder netwerk; de eigenaar van de galerij beslist, per widget.
+
+        Wil je een widget van jou in de galerij vervangen, stuur dan de nieuwe versie in met hetzelfde kenmerk en een hoger versienummer.
+  - type: textarea
+    id: code
+    attributes:
+      label: Share code
+      description: It starts with EW. / Hij begint met EW.
+    validations:
+      required: true
+  - type: input
+    id: sentence
+    attributes:
+      label: Short sentence
+      description: What it shows or does, at most 200 characters. / Wat hij laat zien of doet, hooguit 200 tekens.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      description: Widgets in the gallery are shared under the MIT licence. / Widgets in de galerij worden gedeeld onder de MIT-licentie.
+      options:
+        - label: I made this widget and share it under the MIT licence. / Ik heb deze widget gemaakt en deel hem onder de MIT-licentie.
+          required: true

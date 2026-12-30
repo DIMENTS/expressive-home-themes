@@ -1,0 +1,6 @@
+import{$a as e,Ja as t,Oa as n,Ya as r,Za as i}from"./start-D_It4lNq.js";var a=class extends t{static properties={ctx:{attribute:!1},spec:{attribute:!1},done:{type:Boolean},count:{state:!0}};static styles=e`:host { display: contents; }`;constructor(){super(),this.ctx=void 0,this.spec=null,this.done=!1,this.count=null}willUpdate(){this.spec===null&&(this.count=null)}render(){if(!this.ctx)return r;let{t:e}=this.ctx;return i`<mh-sheet .t=${e} ?open=${this.spec!==null} icon="checklist" heading=${this.spec?n(this.spec,e):e(`widget.list`)}
+        subheading=${this.count===null?``:e(`list.open`,{n:this.count})}
+        @close=${e=>{e.stopPropagation(),this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0}))}}>
+      ${this.spec?i`<mh-list-face whole .ctx=${this.ctx} .spec=${this.spec} .unfolded=${this.done}
+        @list-count=${e=>{this.count=e.detail.n}}></mh-list-face>`:r}
+    </mh-sheet>`}};customElements.get(`mh-list-panel`)||customElements.define(`mh-list-panel`,a);export{a as MhListPanel};

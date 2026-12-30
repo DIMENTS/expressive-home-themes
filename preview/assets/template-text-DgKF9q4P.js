@@ -1,0 +1,83 @@
+import{$a as e,$i as t,Ja as n,Wi as r,Ya as i,Za as a}from"./start-D_It4lNq.js";import{t as o}from"./class-map-Bhlrx0sC.js";import{Ot as s,in as c,mo as l,nn as u,td as d,vt as f}from"./basis-DXX6KgZ5.js";import{A as p,G as m,H as h,J as g,M as _,O as v,T as y,U as b,W as x,j as S}from"./windows-DVmN3uKL.js";var C=1e3;function w(e,t){let n=Math.min(e.length,t.length),r=0;for(;r<n&&e[r]===t[r];)r+=1;let i=0;for(;i<n-r&&e[e.length-1-i]===t[t.length-1-i];)i+=1;return{from:r,to:e.length-i,by:t.length-e.length}}function T(e,t,n){let{from:r,to:i,by:a}=w(t,n),o=e=>e.to<r?e:e.from>=i?{from:e.from+a,to:e.to+a}:null;return e.flatMap(({fix:e,...t})=>{let r=o(t.at),i=e&&o(e.at);return r?[{...t,at:r,...u(n,r),...i?{fix:{...e,at:i}}:{}}]:[]})}var E=e=>e?.children.filter(e=>e.type===`tag`&&e.tag===`slot`)??[],D=class extends n{static properties={editor:{attribute:!1},ctx:{attribute:!1},scope:{attribute:!1},device:{attribute:!1},tiles:{type:Number},problems:{state:!0},found:{state:!0},active:{state:!0}};stop=null;typed=null;frame=0;own=!1;rest=null;rests=0;asked=!1;unseen=!1;dismissed=!1;constructor(){super(),this.scope=null,this.device=null,this.tiles=0,this.problems=[],this.found=null,this.active=0}static styles=[r,h,e`
+    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); --_size: var(--code-font-size); --_line: var(--code-line-height); }
+    @media (pointer: coarse) { :host { --_size: var(--code-font-size-touch); --_line: var(--code-line-height-touch); } }
+    .box { position: relative; }
+    .code {
+      position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: calc(var(--_line) * 8); max-height: calc(var(--_line) * 20.5); overflow: hidden;
+      border-radius: var(--field-radius); background: var(--code-bg); color: var(--code-fg);
+      font-family: var(--share-code-font); font-size: var(--_size); line-height: var(--_line);
+    }
+    .code::after {
+      content: ""; position: absolute; inset: 0; border-radius: var(--field-radius); pointer-events: none;
+      box-shadow: inset 0 0 0 var(--field-outline-width) transparent; transition: box-shadow var(--motion-effects);
+    }
+    .box:focus-within .code::after { box-shadow: inset 0 0 0 var(--field-outline-width) var(--field-focus); }
+    .numbers { grid-area: 1 / 1; padding: var(--space-12) 0; text-align: end; color: var(--code-number-fg); transform: translateY(var(--_y, 0)); user-select: none; -webkit-user-select: none; }
+    .numbers > * { height: var(--_line); padding: 0 var(--space-10) 0 var(--space-14); }
+    .layer { grid-area: 1 / 2; min-width: 0; min-height: 0; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
+    .lines { position: relative; width: max-content; min-width: 100%; transform: translate(var(--_x, 0), var(--_y, 0)); }
+    .line { height: var(--_line); padding: 0 var(--space-14) 0 var(--space-4); }
+    .error { background: var(--code-mark-bg); }
+    .numbers .error { color: var(--field-error); font-weight: var(--weight-strong); }
+    .warning { background: var(--c-warn-container); }
+    .numbers .warning { color: var(--c-on-warn-container); font-weight: var(--weight-strong); }
+    textarea { all: unset; grid-area: 1 / 2; min-width: 0; min-height: 0; cursor: text; overflow: auto; overscroll-behavior-x: contain; color: transparent; caret-color: var(--code-fg); }
+    textarea, .lines { box-sizing: border-box; padding: var(--space-12) 0 var(--_line); white-space: pre; letter-spacing: normal; font-kerning: none; font-variant-ligatures: none; tab-size: 2; text-align: start; }
+    textarea { padding-inline: var(--space-4) var(--space-14); }
+    textarea:focus-visible { outline: none; }
+    .tag { color: var(--code-word); }
+    .prop { color: var(--code-name); }
+    .string { color: var(--code-text); }
+    .comment { color: var(--code-comment); }
+    .value { background: var(--field-value-bg); border-radius: var(--field-value-radius); }
+    .under { text-decoration: underline wavy var(--field-error); text-decoration-skip-ink: none; }
+    .warning .under { text-decoration-color: var(--c-warn); }
+
+    .plain { font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); color: var(--c-on-surface-variant); }
+    .plain:empty { display: none; }
+    ul { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; outline-offset: var(--focus-offset); }
+    p { margin: 0; }
+    .none { font-size: var(--type-label-m-size); line-height: var(--type-label-m-line); color: var(--c-on-surface-variant); }
+    li {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-12); padding: var(--space-12) var(--space-16) var(--space-4); border-radius: var(--note-radius);
+      background: var(--banner-bg); color: var(--banner-fg); font-size: var(--type-label-m-size); line-height: var(--type-label-m-line); --icon-size: var(--icon-m);
+    }
+    li.warning { background: var(--c-warn-container); color: var(--c-on-warn-container); }
+    .said { overflow-wrap: anywhere; }
+    .ways { grid-column: 2; display: flex; flex-wrap: wrap; column-gap: var(--space-16); }
+    .ways button, .tools button { all: unset; box-sizing: border-box; cursor: pointer; font-size: var(--type-label-m-size); line-height: var(--type-label-m-line); font-weight: var(--weight-strong); }
+    .ways button { min-height: var(--target-min); display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: var(--space-4); }
+    .ways button:focus-visible, .tools button:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); border-radius: var(--shape-sm); }
+    .ways button:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--focus-width)); }
+
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--target-min) - var(--chip-height)) var(--space-8); padding: calc((var(--target-min) - var(--chip-height)) / 2) 0; }
+    .tools button {
+      position: relative; display: inline-flex; align-items: center; gap: var(--space-6); min-height: var(--chip-height); padding: 0 var(--space-12);
+      border-radius: var(--chip-radius); background: var(--_bg); color: var(--_fg); --_bg: var(--sheet-row-bg); --_fg: var(--c-on-surface); --icon-size: var(--icon-s);
+    }
+    .tools button.main { --_bg: var(--button-tonal-bg); --_fg: var(--button-tonal-fg); }
+    .tools button:hover { background: color-mix(in srgb, currentColor var(--state-hover), var(--_bg)); }
+    .tools button:focus-visible { border-radius: var(--chip-radius); }
+    .keys { font-size: var(--type-label-m-size); line-height: var(--type-label-m-line); color: var(--c-on-surface-variant); }
+    @media (hover: none) { .keys { display: none; } }
+  `];connectedCallback(){super.connectedCallback(),this.follow(),this.editor&&this.look()}disconnectedCallback(){super.disconnectedCallback(),this.flush(),this.stop?.(),this.stop=null,this.rest!==null&&clearTimeout(this.rest),this.rest=null,this.found=null}focus(e){this.area?.focus(e)}async showAt({from:e}){this.flush(),await this.updateComplete;let{area:t}=this;if(!t)return;t.focus(),t.setSelectionRange(e,e);let n=this.shadowRoot.querySelectorAll(`.line`)[u(this.text,{from:e,to:e}).line-1];if(!n)return;let{scrollTop:r,clientHeight:i,clientWidth:a}=t;(n.offsetTop<r||n.offsetTop+n.offsetHeight>r+i)&&(t.scrollTop=n.offsetTop-i/2);let o=n.querySelector(`.under`)?.offsetLeft??0;t.scrollLeft=o<a?0:o-a/2}get t(){return this.ctx?.t??this.scope?.t??d}get area(){return this.shadowRoot?.querySelector(`textarea`)??null}get text(){return this.typed??this.editor?.draft().text??``}follow(){this.stop?.(),this.stop=this.editor?.subscribe(()=>{this.own||(this.found=null,this.look()),this.requestUpdate()})??null}look(){this.rest!==null&&clearTimeout(this.rest),this.rest=null;let{read:e}=this.editor.draft(),{device:t,scope:n}=this,r=t&&n?s(e,{slots:{},...t,names:n.names()}):[];this.problems=[...e.problems,...r].sort((e,t)=>e.at.from-t.at.from)}commit(e,t){let n=this.editor.draft().text;this.own=!0;try{this.editor.type(e,t)}finally{this.own=!1}this.problems=T(this.problems,n,e),this.rest!==null&&clearTimeout(this.rest),this.rest=this.isConnected?setTimeout(()=>{this.rests+=1,this.look()},C):null}flush(){let{typed:e}=this;cancelAnimationFrame(this.frame),this.frame=0,this.typed=null,e!==null&&this.editor&&this.commit(e,`typing ${this.rests}`)}onInput(e){e.stopPropagation(),this.typed=e.target.value,this.frame||=requestAnimationFrame(()=>this.afterTyping())}afterTyping(){this.flush();let{area:e}=this;e&&`{<`.includes(e.value[e.selectionEnd-1]??` `)&&(this.dismissed=!1),this.seek(),this.found?this.dismissed&&(this.found=null):this.dismissed=!1}goBack(e){this.flush(),e?this.editor.redo():this.editor.undo()}onBeforeInput(e){(e.inputType===`historyUndo`||e.inputType===`historyRedo`)&&(e.preventDefault(),this.goBack(e.inputType===`historyRedo`))}onKey(e){if(e.isComposing)return;let{key:t,altKey:n,ctrlKey:r,metaKey:i,shiftKey:a}=e,o=t.toLowerCase();if((r||i)&&!n&&(o===`z`||o===`y`&&r)){e.preventDefault(),this.goBack(o===`y`||a);return}if(t===`ArrowDown`&&n){e.preventDefault(),this.ask();return}if(!this.found)return;this.typed!==null&&[`ArrowDown`,`ArrowUp`,`Enter`,`Tab`,`Escape`].includes(t)&&this.afterTyping();let{found:s,active:c}=this;if(!s)return;let{length:l}=s.items;switch(t){case`ArrowDown`:this.choose((c+1)%l);break;case`ArrowUp`:this.choose((c+l-1)%l);break;case`Tab`:if(a){this.found=null;return}this.take(s.items[c]);break;case`Enter`:this.take(s.items[c]);break;case`Escape`:e.stopPropagation(),this.dismissed=!0,this.found=null;break;default:return}e.preventDefault()}onKeyUp({key:e}){this.found&&[`ArrowLeft`,`ArrowRight`,`Home`,`End`].includes(e)&&this.seek()}onScroll({target:e}){let{scrollLeft:n,scrollTop:r}=e,i=this.shadowRoot.querySelector(`.code`);i.style.setProperty(`--_x`,t(-n)),i.style.setProperty(`--_y`,t(-r)),this.found&&b(this.shadowRoot)}get facts(){let{scope:e,device:t,ctx:n}=this;if(!e)return null;let r=n?.files?.source,i=r&&r.why()===null?r.view().files:[],a=e=>i.filter(t=>t.kind===e&&!t.noTile).map(({name:e})=>e);return{scope:e,files:{photo:a(`photo`),icon:a(`icon`)},...t?{on:t}:{}}}seek(e=!1){let{area:t,facts:n}=this,r=t&&n&&this.isConnected?p(t.value,t.selectionEnd,n,e):null,i=E(this.editor.draft().tree).length>=l.slots,a=r?.items.filter(({action:e})=>!(i&&e===`pick-device`))??[];this.asked=e,this.found=r&&a.length>0?{...r,items:a}:null,this.active=0,this.unseen=!0}ask(){this.flush(),this.area?.focus(),this.dismissed=!1,this.seek(!0)}choose(e){this.active=e,this.unseen=!0}take(e){let{found:t}=this;t&&(this.found=null,e.action===`pick-device`?this.askDevice(t):this.put(t,e))}write(e,t){let{area:n}=this;n&&(n.value=e,n.focus(),n.setSelectionRange(t,t),this.commit(e))}put(e,{insert:t,caret:n=t.length}){let{text:r}=this;this.write(r.slice(0,e.from)+t+r.slice(e.to),e.from+n),(n<t.length||t[n-1]===` `)&&this.seek()}begin(e){this.flush();let t=this.area?.selectionEnd??0;this.put({from:t,to:t},{insert:e}),this.dismissed=!1,this.seek()}askDevice({from:e,to:t}){let{text:n,t:r}=this,{root:i}=this.editor.draft().read.markup,a=E(i),o=y(r),s=f(o,a.map(e=>v(e,`name`)??``)),c=S(n,e)?{text:n.slice(0,e)+s+n.slice(t),caret:e+s.length}:g(n,{from:e,to:t},s);if(!i){this.write(c.text,c.caret);return}let l=a.at(-1)?.at,u=l?.to??i.head.to,d=`${(l?/(\n[ \t]*)$/.exec(n.slice(0,l.from)):/^[ \t]*(\n[ \t]*)/.exec(n.slice(u)))?.[1]??``}<slot name="${s}" label="${o}"/>`,p=u>=t,m=p?u+c.text.length-n.length:u;this.write(c.text.slice(0,m)+d+c.text.slice(m),p?c.caret:c.caret+d.length)}async mend(e){this.flush(),this.editor.mend(e),await this.updateComplete,this.shadowRoot?.querySelector(`.problems [tabindex]`)?.focus()}willUpdate(e){if(this.editor&&(e.has(`editor`)&&(this.typed=null,this.found=null,this.isConnected&&this.follow()),(e.has(`editor`)||this.rest===null&&(e.has(`scope`)||e.has(`device`)))&&this.look(),e.has(`scope`)&&this.found)){let{active:e,found:t,unseen:n}=this;if(this.seek(this.asked),this.found?.items.length!==t.items.length)return;this.active=e,this.unseen=n}}updated(e){let{area:t,text:n}=this;if(t&&t.value!==n){let{from:e,to:r,by:i}=w(t.value,n),{scrollLeft:a,scrollTop:o}=t,s=this.shadowRoot.activeElement===t;t.value=n,s&&t.setSelectionRange(r+i,Math.max(e,r+i)),t.scrollLeft=a,t.scrollTop=o}this.found&&this.unseen&&(this.unseen=!1,e.has(`found`)&&b(this.shadowRoot),this.shadowRoot.querySelector(`[aria-selected="true"]`)?.scrollIntoView({block:`nearest`}))}renderLine(e,t,n,r){let i=[r,...n.flatMap(({at:e})=>[e.from,e.to])].sort((e,t)=>e-t),o=[],s=t;for(let{text:t,kind:c}of e){let e=s+t.length;for(let l of[...i.filter(t=>t>s&&t<e),e]){s===r&&o.push(a`<span class="mark"></span>`);let i=n.some(e=>e.at.from<=s&&s<e.at.to);l>s&&o.push(a`<span class=${`${c??``}${i?` under`:``}`}>${t.slice(s-e+t.length,l-e+t.length)}</span>`),s=l}}return s===r&&o.push(a`<span class="mark"></span>`),o}renderCode(e){let{problems:t,found:n,t:r}=this,{tree:o}=this.editor.draft(),s=_(e),c=n?this.area?.selectionEnd??-1:-1,l=new Map;for(let e of t)l.set(e.line,[...l.get(e.line)??[],e]);let u=e=>{let t=l.get(e);return t?t.some(({level:e})=>e===`error`)?`error`:`warning`:``},d=0,f=s.map((e,t)=>{let n=this.renderLine(e,d,l.get(t+1)??[],c);return d+=e.reduce((e,t)=>e+t.text.length,1),a`<div class=${`line ${u(t+1)}`}>${n}${t<s.length-1?`
+`:``}</div>`}),p=o&&v(o,`name`)?.trim()||r(`tile.unnamed`);return a`<div class="code">
+      <div class="numbers" aria-hidden="true">${s.map((e,t)=>a`<div class=${u(t+1)}>${t+1}</div>`)}</div>
+      <div class="layer" aria-hidden="true"><div class="lines">${f}</div></div>
+      <textarea wrap="off" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label=${r(`template.textField`,{name:p})}
+        aria-invalid=${t.some(({level:e})=>e===`error`)?`true`:`false`} aria-autocomplete="list" aria-haspopup="listbox" aria-expanded=${n?`true`:`false`}
+        aria-controls=${n?`list`:i} aria-activedescendant=${n?`option-${this.active}`:i}
+        @input=${e=>this.onInput(e)} @beforeinput=${e=>this.onBeforeInput(e)} @keydown=${e=>this.onKey(e)} @keyup=${e=>this.onKeyUp(e)}
+        @click=${()=>{this.found&&this.seek()}} @blur=${()=>{this.flush(),this.found=null}} @scroll=${e=>this.onScroll(e)}></textarea>
+    </div>`}renderProblem({level:e,line:t,at:n,fix:r,...s},l){let{t:u}=this,d=e===`error`,f=c({level:e,line:t,at:n,...s},u);return a`<li class=${o({warning:!d})}><mh-icon name=${d?`error`:`warning`}></mh-icon>
+      <p class="said" id=${`said-${l}`}><span class="unseen">${u(d?`workbench.tone.error`:`workbench.tone.warning`)}</span> ${u(`template.line`,{line:t,text:f})}</p>
+      <div class="ways">${r?a`<button type="button" aria-describedby=${`said-${l}`} @click=${()=>{this.mend(r)}}>${u(r.how===`fix`?`template.fix`:`template.replace`)}</button>`:i}
+        <button type="button" @click=${()=>{this.showAt(n)}}>${u(`template.goTo`,{line:t})}</button></div></li>`}renderTools(){let{t:e}=this;return this.scope?a`<div class="tools" @mousedown=${e=>e.preventDefault()}>
+      <button type="button" class="main hit" @click=${()=>this.ask()}><mh-icon name="playlist_add"></mh-icon>${e(`valueText.complete`)}</button> <span class="keys">${e(`template.keys`)}</span>
+      <button type="button" class="hit" @click=${()=>this.begin(`{`)}><mh-icon name="data_object"></mh-icon>${e(`template.keyValue`)}</button>
+      <button type="button" class="hit" @click=${()=>this.begin(`<`)}><mh-icon name="code"></mh-icon>${e(`template.keyBlock`)}</button>
+    </div>`:i}render(){let{t:e,editor:t,problems:n,found:r,tiles:o}=this;if(!t)return i;let s=o>0&&n.some(({level:e})=>e===`error`);return a`<div class="box">${this.renderCode(this.text)}${r?x(r,this.active,e=>this.take(e)):i}</div>
+      <span class="unseen" role="status">${m(r,e)}</span>
+      <div class="problems">${n.length===0?a`<p class="none" tabindex="-1">${e(`template.noProblems`)}</p>`:a`<ul tabindex="-1" aria-label=${e(`template.problems`)}>${n.map((e,t)=>this.renderProblem(e,t))}</ul>`}</div>
+      <div class="plain" role="status">${s?o===1?e(`template.plainTiles.one`):e(`template.plainTiles.many`,{count:o}):``}</div>
+      ${this.renderTools()}`}};customElements.get(`mh-template-text`)||customElements.define(`mh-template-text`,D);export{D as MhTemplateText};

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
-    <title>Thema’s voor Expressive Home</title>
+    <title>Thema’s en widgets voor Expressive Home</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./gallery.css" />
   </head>
@@ -22,7 +22,7 @@
             </svg>
           </div>
           <div>
-            <h1 id="site-title">Thema’s voor Expressive Home</h1>
+            <h1 id="site-title">Thema’s en widgets voor Expressive Home</h1>
             <p class="subtitle" id="site-subtitle"></p>
           </div>
         </div>
@@ -60,6 +60,11 @@
       </header>
 
       <section class="toolbar" aria-label="Zoeken en filteren">
+        <div class="segmented" role="group" id="type-group" aria-label="Soort">
+          <button type="button" class="seg-btn" data-type="themes" aria-pressed="true"></button>
+          <button type="button" class="seg-btn" data-type="widgets" aria-pressed="false"></button>
+        </div>
+
         <div class="search-wrap">
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="9" cy="9" r="5.5" />
@@ -72,6 +77,7 @@
           <button type="button" class="chip" data-filter="all" aria-pressed="true"></button>
           <button type="button" class="chip" data-filter="plain" aria-pressed="false"></button>
           <button type="button" class="chip" data-filter="css" aria-pressed="false"></button>
+          <button type="button" class="chip" data-filter="templates" aria-pressed="false"></button>
           <button type="button" class="chip" data-filter="userSeed" aria-pressed="false"></button>
         </div>
 
@@ -114,6 +120,7 @@
               <button type="button" role="tab" class="tab-btn" id="tab-light" data-tab="light" aria-selected="true" aria-controls="dialog-tabpanel" tabindex="0"></button>
               <button type="button" role="tab" class="tab-btn" id="tab-dark" data-tab="dark" aria-selected="false" aria-controls="dialog-tabpanel" tabindex="-1"></button>
               <button type="button" role="tab" class="tab-btn" id="tab-allowed" data-tab="allowed" aria-selected="false" aria-controls="dialog-tabpanel" tabindex="-1" hidden></button>
+              <button type="button" role="tab" class="tab-btn" id="tab-phone" data-tab="phone" aria-selected="false" aria-controls="dialog-tabpanel" tabindex="-1" hidden></button>
             </div>
             <div class="dialog-preview-frame" id="dialog-tabpanel" role="tabpanel" aria-labelledby="tab-light">
               <img id="dialog-image" width="640" height="400" alt="" />
@@ -122,7 +129,12 @@
           </div>
 
           <div class="dialog-right">
-            <section class="info-card">
+            <section class="info-card" id="wants-card" hidden>
+              <h3 id="heading-wants"></h3>
+              <ul class="report-list" id="dialog-wants"></ul>
+            </section>
+
+            <section class="info-card" id="swatches-card">
               <h3 id="heading-swatches"></h3>
               <div class="swatch-detail-block">
                 <p class="swatch-group-label" id="swatch-label-light"></p>

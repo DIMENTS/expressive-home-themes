@@ -1,0 +1,5 @@
+import{$a as e,Ja as t,Wi as n,Ya as r,Za as i}from"./start-D_It4lNq.js";import{td as a}from"./basis-DXX6KgZ5.js";var o=class extends t{static properties={open:{type:Boolean},panels:{attribute:!1},t:{attribute:!1}};constructor(){super(),this.open=!1,this.panels=[],this.t=a}static styles=[n,e`
+    .choices { display: grid; gap: var(--space-8); margin-top: var(--space-16); --button-height: var(--target-min); }
+  `];choose(e){this.dispatchEvent(new CustomEvent(`panel-chosen`,{detail:{id:e},bubbles:!0,composed:!0}))}render(){let{t:e}=this;return i`<mh-dialog form ?open=${this.open} heading=${e(`pages.ask`)} @cancel=${e=>{e.stopPropagation(),this.choose(null)}}>${this.open||this.hasUpdated?i`${e(`pages.askText`)}
+      <div class="choices">${this.panels.map(({id:e,name:t})=>i`<mh-button variant="tonal" @click=${()=>this.choose(e)}>${t}</mh-button>`)}
+        <mh-button variant="text" data-autofocus @click=${()=>this.choose(null)}>${e(`pages.usual`)}</mh-button></div>`:r}</mh-dialog>`}};customElements.get(`mh-panel-ask`)||customElements.define(`mh-panel-ask`,o);export{o as MhPanelAsk};

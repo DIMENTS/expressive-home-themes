@@ -1,0 +1,11 @@
+import{$a as e,Ja as t,Wi as n,Ya as r,Za as i,ar as a,ir as o,nr as s,or as c,rr as l,tr as u,u as d}from"./start-D_It4lNq.js";var f=class extends t{static properties={ctx:{attribute:!1},spec:{attribute:!1},read:{state:!0}};stops=[];setting=new u(this);static styles=[n,d,o,e`
+    :host { display: contents; }
+    .pills { padding: var(--space-4) 0; }
+    .say { margin: 0; color: var(--c-on-surface-variant); font-size: var(--type-label-l-size); line-height: var(--type-label-l-line); }
+    .help { margin: 0 var(--space-4); font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); color: var(--c-on-surface-variant); }
+  `];constructor(){super(),this.ctx=void 0,this.spec=null,this.read=null}disconnectedCallback(){super.disconnectedCallback(),this.stopListening()}stopListening(){for(let e of this.stops)e();this.stops=[]}willUpdate(){if(!(this.spec!==null&&this.ctx!==void 0&&this.isConnected)){this.stopListening(),this.read=null;return}if(this.stops.length>0)return;let e=this.ctx.widgets?.moods;this.stops=[this.ctx.store.subscribeStructure(()=>this.requestUpdate()),...e?[e.listen(e=>{this.read=e})]:[]]}close(){this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0}))}render(){if(!this.ctx)return r;let{t:e}=this.ctx,t=this.read?.value??[],n=this.spec?c(t,this.spec.settings):[],o=this.spec?a(this.ctx,this.spec,t).name:e(`widget.mood`),u=this.read?.value?t.length===0?e(`moodWidget.none`):e(`moodWidget.noneHere`):null;return i`<mh-sheet .t=${e} ?open=${this.spec!==null} icon="palette" heading=${o} subheading=${o===e(`widget.mood`)?``:e(`widget.mood`)}
+        @close=${e=>{e.stopPropagation(),this.close()}}>
+      ${n.length>0?i`<div class="pills${this.read?.error?` stale`:``}">${n.map(e=>l(this.ctx,e,{done:this.setting.done===e.id,spare:!1,set:t=>this.setting.set(e,t)}))}</div>`:u===null?r:i`<p class="say">${u}</p>`}
+      ${n.length>0&&s(this.ctx)?i`<p class="help">${e(`moodWidget.noSetRight`)}</p>`:r}
+      <span class="unseen" role="status">${this.setting.said}</span>
+    </mh-sheet>`}};customElements.get(`mh-mood-panel`)||customElements.define(`mh-mood-panel`,f);export{f as MhMoodPanel};

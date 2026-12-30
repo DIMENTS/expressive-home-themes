@@ -1,0 +1,16 @@
+import{$a as e,An as t,Ja as n,Mn as r,Nn as i,Oa as a,Wi as o,Ya as s,Za as c,fr as l,jn as u,kn as d,u as f}from"./start-D_It4lNq.js";import{Gn as p}from"./basis-DXX6KgZ5.js";var m=15e3,h=class extends n{static properties={ctx:{attribute:!1},spec:{attribute:!1},read:{state:!0}};stops=[];static styles=[o,f,t,e`
+    :host { display: contents; }
+    .groups { display: grid; gap: var(--space-16); }
+    .item { gap: var(--space-2); padding: var(--space-10) var(--space-16); border-radius: var(--sheet-row-radius); background: var(--sheet-row-bg); }
+    .item .text { display: block; font-weight: var(--weight-strong); }
+    .item .meta { color: var(--c-on-surface-variant); white-space: normal; }
+    .stale { opacity: var(--state-disabled-content); }
+    .say { margin: 0; color: var(--c-on-surface-variant); font-size: var(--type-label-l-size); line-height: var(--type-label-l-line); }
+    .help { margin: var(--space-16) var(--space-4) 0; font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); color: var(--c-on-surface-variant); }
+  `];constructor(){super(),this.ctx=void 0,this.spec=null,this.read=null}disconnectedCallback(){super.disconnectedCallback(),this.stopListening()}stopListening(){for(let e of this.stops)e();this.stops=[]}ticking(){let e=setInterval(()=>{this.requestUpdate()},m);return()=>{clearInterval(e)}}willUpdate(){if(!(this.spec!==null&&this.ctx!==void 0&&this.isConnected)){this.stopListening(),this.read=null;return}let e=this.ctx.widgets?.timeline;this.stops.length>0||!e||(this.stops=[e.listen(e=>{this.read=e}),this.ticking()])}close(){this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0}))}said(e){let{t}=this.ctx,n=this.read;return!n||n.at===null&&n.error===null?t(`widget.reading`):n.value===null?l(n.error,`timelineWidget`,t,this.ctx.status().served??!1)?.long??t(`chip.offline`):e.length===0?t(`timelineWidget.empty`):null}render(){if(!this.ctx)return s;let{t:e}=this.ctx,t=this.spec&&this.read?.value?i(this.read.value,this.spec.settings):[],n=this.said(t),o=this.read?.value?this.read.at:null,l=Date.now(),f=[{title:e(`timelineWidget.today`),items:t.filter(e=>u(e.at,l)===`today`)},{title:e(`timelineWidget.earlier`),items:t.filter(e=>u(e.at,l)===`earlier`)}].filter(e=>e.items.length>0);return c`<mh-sheet .t=${e} ?open=${this.spec!==null} icon="notifications" heading=${this.spec?this.spec.label??a(this.spec,e):e(`widget.timeline`)}
+        subheading=${o===null?``:e(`timelineWidget.updated`,{time:p(new Date(o),e)})}
+        @close=${e=>{e.stopPropagation(),this.close()}}>
+      ${n===null?c`<div class="groups${this.read?.error?` stale`:``}">${f.map(t=>c`<section aria-label=${t.title}>
+        <h3>${t.title}</h3><div class="rows">${t.items.map(t=>d(t,r(t,l,e).join(` · `)))}</div></section>`)}</div>`:c`<p class="say">${n}</p>`}
+      ${t.length>0?c`<p class="help">${e(`timelineWidget.note`,{n:50})}</p>`:s}
+    </mh-sheet>`}};customElements.get(`mh-timeline-panel`)||customElements.define(`mh-timeline-panel`,h);export{h as MhTimelinePanel};

@@ -1,0 +1,14 @@
+import{$a as e,Fn as t,In as n,Ja as r,Ln as i,Oa as a,Pn as o,Rn as s,Wi as c,Ya as l,Za as u,fr as d,u as f,zn as p}from"./start-D_It4lNq.js";import{Gn as m}from"./basis-DXX6KgZ5.js";var h=class extends r{static properties={ctx:{attribute:!1},spec:{attribute:!1},read:{state:!0}};stops=[];static styles=[c,f,t,e`
+    :host { display: contents; }
+    .row { --person-cut: var(--sheet-row-bg); }
+    .row .text { display: grid; flex: 1; min-width: 0; }
+    .row .name { overflow-wrap: anywhere; font-size: var(--type-label-l-size); line-height: var(--type-label-l-line); font-weight: var(--weight-strong); }
+    .row .word { color: var(--c-on-surface-variant); font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); }
+    .stale { opacity: var(--state-disabled-content); }
+    .say { margin: 0; color: var(--c-on-surface-variant); font-size: var(--type-label-l-size); line-height: var(--type-label-l-line); }
+    .help { margin: var(--space-16) var(--space-4) 0; font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); color: var(--c-on-surface-variant); }
+  `];constructor(){super(),this.ctx=void 0,this.spec=null,this.read=null}disconnectedCallback(){super.disconnectedCallback(),this.stopListening()}stopListening(){for(let e of this.stops)e();this.stops=[]}willUpdate(){if(!(this.spec!==null&&this.ctx!==void 0&&this.isConnected)){this.stopListening(),this.read=null;return}let e=this.ctx.widgets?.people;this.stops.length>0||!e||(this.stops=[e.listen(e=>{this.read=e})])}close(){this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0}))}said(){let{t:e}=this.ctx,t=this.read;return!t||t.at===null&&t.error===null?e(`widget.reading`):t.value===null?d(t.error,`peopleWidget`,e,this.ctx.status().served??!1)?.long??e(`chip.offline`):t.value.some(e=>e.enabled)?this.spec&&s(t.value,this.spec.settings).length===0?e(`peopleWidget.choose`):null:e(`peopleWidget.none`)}render(){if(!this.ctx)return l;let{t:e}=this.ctx,t=this.spec?.settings.sleep!==!1,r=this.spec&&this.read?.value?s(this.read.value,this.spec.settings):[],c=this.said(),d=this.read?.at??null;return u`<mh-sheet .t=${e} ?open=${this.spec!==null} icon="group" heading=${this.spec?this.spec.label??a(this.spec,e):e(`widget.people`)}
+        @close=${e=>{e.stopPropagation(),this.close()}}>
+      ${c===null?u`<div class="rows${this.read?.error?` stale`:``}">${r.map(r=>{let a=i(r,t);return u`<div class="row" part="person">${o(r,a,e.locale)}<span class="text"><span class="name">${n(r,e)}</span><span class="word">${p(a,e)}</span></span></div>`})}</div>`:u`<p class="say">${c}</p>`}
+      ${d!==null&&r.length>0?u`<p class="help">${e(`peopleWidget.updated`,{time:m(new Date(d),e)})}</p>`:l}
+    </mh-sheet>`}};customElements.get(`mh-people-panel`)||customElements.define(`mh-people-panel`,h);export{h as MhPeoplePanel};

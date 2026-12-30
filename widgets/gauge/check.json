@@ -1,0 +1,27 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "gauge",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "One value of a device on a dial. Eén waarde van een apparaat op een wijzerplaat.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 1,
+  "size": 3760,
+  "sum": "13oxg67",
+  "lines": 37,
+  "flags": [],
+  "notes": [],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}

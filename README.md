@@ -6,9 +6,9 @@ Browse visually on the [theme gallery website](https://diments.github.io/express
 
 Themes for [Expressive Home](https://github.com/DIMENTS/expressive-home), the dashboard for Homey Pro, made by people who use it. Every theme here was checked with the app’s own code before it was added.
 
-**To use one:** open the theme, copy its share code, and in Expressive Home open Theme → Theme from someone else and paste it. Own CSS from someone else only works in full once you allow it on your device.
+**To use one:** open the theme, copy its share code, and in Expressive Home open Theme → Theme from someone else and paste it. What comes along from someone else, such as templates, icons and own CSS, only works in full once you allow it.
 
-**To share yours:** [send it in with the form](https://github.com/DIMENTS/expressive-home-themes/issues/new?template=theme.yml). A check looks it over and makes the previews; the owner of the gallery decides.
+**To share yours:** [send it in with the form](https://github.com/DIMENTS/expressive-home-themes/issues/new?template=theme.yml). Templates for tiles, own CSS, icons and colours that follow the home can come along. Photos and fonts of your own cannot: share such a theme as a file. A check looks the theme over and makes the previews; the owner of the gallery decides.
 
 ## Themes
 
@@ -20,3 +20,14 @@ Themes for [Expressive Home](https://github.com/DIMENTS/expressive-home), the da
 | [![Terracotta](themes/terracotta/light.png)](themes/terracotta/)<br>**[Terracotta](themes/terracotta/)**<br>by DIMENTS · needs 1.2.0 | [![Zand en Olijf](themes/zand-olijf/light.png)](themes/zand-olijf/)<br>**[Zand en Olijf](themes/zand-olijf/)**<br>by DIMENTS · needs 1.2.0 |   |
 
 The themes are shared under [CC BY 4.0](LICENSE): use and change them, and name the maker.
+
+## Widgets
+
+Widgets run in a sealed frame of their own; the page of each says what it wants and what the check found. **To use one:** open the widget, copy its code, and in Expressive Home open Add a widget and paste it. **To share yours:** [send it in with the form](https://github.com/DIMENTS/expressive-home-themes/issues/new?template=widget.yml).
+
+| | | |
+|:-:|:-:|:-:|
+| [![Night panel](widgets/full-panel/light.png)](widgets/full-panel/)<br>**[Night panel](widgets/full-panel/)**<br>by DIMENTS · tile · whole dashboard · needs 1.9.0 | [![Gauge](widgets/gauge/light.png)](widgets/gauge/)<br>**[Gauge](widgets/gauge/)**<br>by DIMENTS · tile · needs 1.1.0 | [![My list](widgets/list/light.png)](widgets/list/)<br>**[My list](widgets/list/)**<br>by DIMENTS · tile · needs 1.9.0 |
+| [![One device](widgets/one-device/light.png)](widgets/one-device/)<br>**[One device](widgets/one-device/)**<br>by DIMENTS · tile · needs 1.9.0 | [![Room card](widgets/room-card/light.png)](widgets/room-card/)<br>**[Room card](widgets/room-card/)**<br>by DIMENTS · tile · needs 1.9.0 | [![Thermostat ring](widgets/thermostat-ring/light.png)](widgets/thermostat-ring/)<br>**[Thermostat ring](widgets/thermostat-ring/)**<br>by DIMENTS · kind of tile: climate · needs 1.9.0 |
+
+The widgets are shared under the [MIT licence](widgets/LICENSE).

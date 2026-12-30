@@ -1,0 +1,27 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "list",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "A list to tick off that is the same on every device. Een afvinklijstje dat op elk apparaat hetzelfde is.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 2,
+  "size": 11821,
+  "sum": "1tgxs16",
+  "lines": 210,
+  "flags": [],
+  "notes": [],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}

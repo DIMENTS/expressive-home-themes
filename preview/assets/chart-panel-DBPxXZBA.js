@@ -1,0 +1,27 @@
+import{$a as e,Gr as t,Ja as n,Kr as r,Oa as i,Ur as a,Wi as o,Wr as s,Ya as c,Za as l,cr as u,dr as d,lr as f,mi as p,sr as m,u as h,ur as g}from"./start-D_It4lNq.js";import"./chart-ev9Xk9lm.js";var _=[`lastHour`,`last24Hours`,`last7Days`],v=e=>typeof e.cap.value==`number`&&Number.isFinite(e.cap.value)?e.cap.value:null,y=e=>(e?.points??[]).flatMap(e=>e.value===null?[]:[e.value]),b=class extends n{static properties={ctx:{attribute:!1},spec:{attribute:!1},period:{state:!0}};reads=new m(()=>this.requestUpdate());stops=[];listenedIds=null;readKey=``;timer=null;stopBack=null;static styles=[o,h,e`
+    :host { display: contents; }
+    .cards { display: grid; gap: var(--space-8); }
+    .card { display: grid; gap: var(--space-12); padding: var(--space-16); border-radius: var(--sheet-row-radius); background: var(--sheet-row-bg); }
+    .card .line { display: flex; align-items: baseline; gap: var(--space-8); flex-wrap: wrap; font-size: var(--type-label-l-size); line-height: var(--type-label-l-line); }
+    .card .now { font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+    .card .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .card .range { color: var(--chart-label-fg); font-size: var(--type-label-m-size); font-variant-numeric: tabular-nums; }
+    .card mh-chart { margin-top: var(--space-16); }
+    .note { margin: 0; color: var(--c-on-surface-variant); font-size: var(--type-body-s-size); line-height: var(--type-body-s-line); }
+    mh-choice-group { margin-top: var(--space-16); }
+  `];constructor(){super(),this.ctx=void 0,this.spec=null,this.period=`last24Hours`}disconnectedCallback(){super.disconnectedCallback(),this.stopListening(),this.stopTimer(),this.readKey=``}connectedCallback(){super.connectedCallback(),this.requestUpdate()}stopListening(){for(let e of this.stops)e();this.stops=[],this.listenedIds=null}stopTimer(){this.timer!==null&&clearInterval(this.timer),this.timer=null,this.stopBack?.(),this.stopBack=null}values(){return this.spec?t(s(this.spec.settings).values,e=>this.ctx.store.getDevice(e),this.reads.sources,4,this.ctx.t):[]}read(){if(!this.spec)return;let{values:e}=s(this.spec.settings);e.length!==0&&this.reads.read(this.ctx.history,this.period,n=>t(e,e=>this.ctx.store.getDevice(e),n,4,this.ctx.t).flatMap(e=>e.source??[]))}willUpdate(e){e.has(`spec`)&&this.spec&&e.get(`spec`)==null&&(this.period=s(this.spec.settings).period)}updated(){if(!(this.spec!==null&&this.ctx!==void 0&&this.isConnected)){this.stopListening(),this.stopTimer(),this.readKey=``;return}let{values:e}=s(this.spec.settings),t=[...new Set(e.map(e=>e.deviceId))];if(t.join(`
+`)!==this.listenedIds){this.stopListening();let e=()=>this.requestUpdate();this.stops=[this.ctx.store.subscribeStructure(e),...t.map(t=>this.ctx.store.subscribeDevice(t,e))],this.listenedIds=t.join(`
+`)}let n=`${this.period}\n${e.map(e=>`${e.deviceId}/${e.capabilityId}`).join(`,`)}`;n!==this.readKey&&(this.readKey=n,this.read(),this.stopTimer(),this.timer=setInterval(()=>{document.visibilityState!==`hidden`&&this.read()},this.period===`lastHour`?u:p),this.stopBack=this.ctx.history?.onBack?.(()=>this.read())??null)}close(){this.dispatchEvent(new CustomEvent(`close`,{bubbles:!0,composed:!0}))}seriesOf(e){return e.source?this.reads.seriesOf(e.source,this.period):void 0}message(e){let{t}=this.ctx;return!this.spec||s(this.spec.settings).values.length===0?t(`chartWidget.choose`):this.reads.old?t(`widget.updateApp`):e.length===0?t(`chartWidget.noHistory`):null}card(e){let{t}=this.ctx,n=this.seriesOf(e),r=v(e),i=g(e.cap,r===null?y(n):[...y(n),r],t),a=n!==void 0&&y(n).length===0;return l`<div class="card">
+      <div class="line"><span class="now">${r===null?`–`:d(e.cap,r,t)}</span><span class="what">${e.name}</span>${i?l`<span class="range">${i}</span>`:c}</div>
+      ${a?l`<p class="note">${t(`chart.noneInPeriod`)}</p>`:c}
+      <mh-chart .variant=${`window`} .steady=${!0} .series=${a?null:n??null} .loading=${n===void 0} .kind=${{baseId:e.cap.baseId,units:e.cap.units}}
+        .format=${n=>d(e.cap,n,t)} .t=${t} .period=${this.period} .name=${e.name} .now=${Date.now()} .nowValue=${r}
+        .area=${_.includes(this.period)}></mh-chart>
+    </div>`}together(e){let{t}=this.ctx,n=e[0].cap,r=e.flatMap(e=>{let n=this.seriesOf(e),r=v(e);return n?[{name:e.name,series:n,nowValue:r,...r===null?{}:{value:d(e.cap,r,t)}}]:[]});return l`<div class="card"><mh-chart .variant=${`window`} .lines=${r} .loading=${r.length===0} .guides=${!0} .area=${!1}
+      .kind=${{baseId:n.baseId,units:n.units}} .format=${e=>d(n,e,t)} .t=${t} .period=${this.period}
+      .name=${this.spec?i(this.spec,t):``} .now=${Date.now()}></mh-chart></div>`}render(){if(!this.ctx)return c;let{t:e}=this.ctx,t=this.values(),n=this.spec?this.message(t):null,o=this.spec!==null&&f({...s(this.spec.settings),period:this.period},t);return l`<mh-sheet .t=${e} ?open=${this.spec!==null} icon="show_chart" heading=${this.spec?i(this.spec,e):e(`widget.chart`)}
+        subheading=${e(`chartWidget.past.${this.period}`)} @close=${e=>{e.stopPropagation(),this.close()}}>
+      ${n?l`<p class="note">${n}</p>`:l`<div class="cards">${o?this.together(t):t.map(e=>this.card(e))}</div>`}
+      <mh-choice-group label=${e(`chart.periods`)} .options=${a.map(t=>({id:t,label:e(r[t])}))} .value=${this.period}
+        @change=${e=>{e.stopPropagation(),this.period=e.detail.value}}></mh-choice-group>
+    </mh-sheet>`}};customElements.get(`mh-chart-panel`)||customElements.define(`mh-chart-panel`,b);export{b as MhChartPanel};

@@ -1,0 +1,27 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "one-device",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "How one device is, with a button to switch it. Hoe het met één apparaat is, met een knop erbij.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 2,
+  "size": 5716,
+  "sum": "yy0bz",
+  "lines": 79,
+  "flags": [],
+  "notes": [],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}

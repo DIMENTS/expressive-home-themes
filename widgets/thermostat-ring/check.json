@@ -1,0 +1,31 @@
+{
+  "check": 1,
+  "app": "1.9.0",
+  "id": "thermostat-ring",
+  "maker": "DIMENTS",
+  "makerId": 127014090,
+  "sentence": "Draws the climate tiles as a ring: how warm it is, and where it should be. Tekent de klimaattegels als een ring: hoe warm het is, en waar het heen moet.",
+  "issue": 0,
+  "added": "2026-12-30",
+  "widgetVersion": "1.0.0",
+  "format": 2,
+  "size": 15058,
+  "sum": "sv4o01",
+  "lines": 220,
+  "flags": [],
+  "notes": [
+    {
+      "id": "animates"
+    }
+  ],
+  "pictures": {
+    "found": 0,
+    "cleaned": 0
+  },
+  "trial": {
+    "started": true,
+    "frames": 0,
+    "left": false,
+    "tried": []
+  }
+}
